@@ -15,7 +15,7 @@
 
   var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   var ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
-  var EVENTS = ["click", "input", "change", "keydown", "keyup", "focusin", "focusout", "ended", "play", "pause", "submit"];
+  var EVENTS = ["click", "input", "change", "keydown", "keyup", "focusin", "focusout", "ended", "play", "pause", "submit", "scroll"];
 
   function lookup(scope, path) {
     path = String(path).trim();

@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "lavazza-tales-of-napoli-10-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza Tales of Napoli – 10 капсули",
+    "short": "Tales of Napoli",
+    "category": "Капсули",
+    "type": "капсули",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "10 капсули · 55 g",
+    "intensity": 12,
+    "roast": null,
+    "compatibility": "Nespresso® Original",
+    "notes": ["Какао", "Карамел"],
+    "description": "Tales of Napoli е вдъхновено от Неапол – града на силното, плътно еспресо. Кафето е наситено, с нотки на какао и карамел и интензитет 12 от 13.\n\nКапсулите са съвместими с машини Nespresso® Original. В опаковката има 10 капсули (55 g).\n\nLavazza не е свързана с Nespresso и не е одобрена или спонсорирана от нея.",
+    "preparation": "Поставете капсулата в машина, съвместима с Nespresso® Original, и изберете размера на чашата. Заради високия интензитет е подходящо за плътно еспресо, а също и за кафе с мляко.",
+    "images": [
+      { "file": "01-front", "alt": "Lavazza Tales of Napoli, 10 капсули – отпред" },
+      { "file": "02-right", "alt": "Lavazza Tales of Napoli, 10 капсули – отдясно" },
+      { "file": "03-left", "alt": "Lavazza Tales of Napoli, 10 капсули – отляво" }
+    ]
+  }
+]
