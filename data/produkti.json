@@ -1,5 +1,189 @@
 [
   {
+    "slug": "lavazza-blue-milano-espresso-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Milano Espresso – 100 капсули",
+    "short": "Milano Espresso",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 900 g",
+    "intensity": 9,
+    "roast": "Средно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "100% арабика",
+    "notes": [],
+    "description": "Milano Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е 100% арабика, със средно изпичане и интензитет 9 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (900 g).\n\nКафето е със сертификат Rainforest Alliance.",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Milano Espresso – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Milano – отгоре"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
+    "slug": "lavazza-blue-napoli-espresso-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Napoli Espresso – 100 капсули",
+    "short": "Napoli Espresso",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 900 g",
+    "intensity": 12,
+    "roast": "Средно до тъмно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "Арабика и робуста",
+    "notes": [],
+    "description": "Napoli Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е от арабика и робуста, със средно до тъмно изпичане и интензитет 12 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (900 g).",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Napoli Espresso – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Napoli – отгоре"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
+    "slug": "lavazza-blue-roma-espresso-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Roma Espresso – 100 капсули",
+    "short": "Roma Espresso",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 800 g",
+    "intensity": 10,
+    "roast": "Средно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "Арабика и робуста",
+    "notes": [],
+    "description": "Roma Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е от арабика и робуста, със средно изпичане и интензитет 10 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (800 g).",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Roma Espresso – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Roma – отгоре"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
+    "slug": "lavazza-blue-venezia-espresso-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Venezia Espresso – 100 капсули",
+    "short": "Venezia Espresso",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 800 g",
+    "intensity": 8,
+    "roast": "Средно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "100% арабика",
+    "notes": [],
+    "description": "Venezia Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е 100% арабика, със средно изпичане и интензитет 8 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (800 g).",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Venezia Espresso – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Venezia – отгоре"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
+    "slug": "lavazza-blue-venezia-lungo-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Venezia Lungo – 100 капсули",
+    "short": "Venezia Lungo",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 900 g",
+    "intensity": 8,
+    "roast": "Средно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "100% арабика",
+    "notes": [],
+    "description": "Venezia Lungo е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е 100% арабика, със средно изпичане и интензитет 8 от 13. Подходящо е за по-дълго кафе (лунго).\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (900 g).",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе лунго – по-дълго кафе в по-голяма чаша.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Venezia Lungo – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Venezia – отгоре"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
+    "slug": "lavazza-blue-capri-espresso-100-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza BLUE Capri Espresso – 100 капсули",
+    "short": "Capri Espresso",
+    "category": "Капсули",
+    "type": "капсули BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "100 капсули · 800 g",
+    "intensity": 11,
+    "roast": "Средно",
+    "compatibility": "Lavazza BLUE",
+    "blend": "Арабика и робуста",
+    "notes": [],
+    "description": "Capri Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е от арабика и робуста, със средно изпичане и интензитет 11 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (800 g).",
+    "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.",
+    "images": [
+      {
+        "file": "01-kutiya",
+        "alt": "Lavazza BLUE Capri Espresso – 100 капсули – кутия"
+      },
+      {
+        "file": "02-kapsula",
+        "alt": "Капсула Lavazza BLUE Capri – отгоре"
+      },
+      {
+        "file": "03-kapsula-otstrani",
+        "alt": "Капсула Lavazza BLUE Capri – отстрани"
+      }
+    ],
+    "cardImage": "02-kapsula"
+  },
+  {
     "slug": "lavazza-tales-of-napoli-10-kapsuli",
     "brand": "Lavazza",
     "name": "Lavazza Tales of Napoli – 10 капсули",
@@ -13,13 +197,25 @@
     "intensity": 12,
     "roast": null,
     "compatibility": "Nespresso® Original",
-    "notes": ["Какао", "Карамел"],
+    "notes": [
+      "Какао",
+      "Карамел"
+    ],
     "description": "Tales of Napoli е вдъхновено от Неапол – града на силното, плътно еспресо. Кафето е наситено, с нотки на какао и карамел и интензитет 12 от 13.\n\nКапсулите са съвместими с машини Nespresso® Original. В опаковката има 10 капсули (55 g).\n\nLavazza не е свързана с Nespresso и не е одобрена или спонсорирана от нея.",
     "preparation": "Поставете капсулата в машина, съвместима с Nespresso® Original, и изберете размера на чашата. Заради високия интензитет е подходящо за плътно еспресо, а също и за кафе с мляко.",
     "images": [
-      { "file": "01-front", "alt": "Lavazza Tales of Napoli, 10 капсули – отпред" },
-      { "file": "02-right", "alt": "Lavazza Tales of Napoli, 10 капсули – отдясно" },
-      { "file": "03-left", "alt": "Lavazza Tales of Napoli, 10 капсули – отляво" }
+      {
+        "file": "01-front",
+        "alt": "Lavazza Tales of Napoli, 10 капсули – отпред"
+      },
+      {
+        "file": "02-right",
+        "alt": "Lavazza Tales of Napoli, 10 капсули – отдясно"
+      },
+      {
+        "file": "03-left",
+        "alt": "Lavazza Tales of Napoli, 10 капсули – отляво"
+      }
     ]
   }
 ]

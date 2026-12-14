@@ -72,15 +72,21 @@ def page_data(p, products):
     return {
         "name": p["name"], "short": p["short"], "category": p["category"],
         "brandUpper": p["brand"].upper(), "typeUpper": p["type"].upper(),
-        "badge": p.get("badge") or "", "pack": p["pack"], "price": p.get("price"),
+        "badge": p.get("badge") or "", "pack": nbsp(p["pack"]), "price": p.get("price"),
         "inStock": bool(p.get("inStock")), "intensity": p.get("intensity") or 0,
         "roast": p.get("roast") or "", "compatibility": p.get("compatibility") or "",
-        "notes": p.get("notes") or [], "description": p["description"],
-        "preparation": p.get("preparation") or "",
+        "notes": p.get("notes") or [], "hasNotes": bool(p.get("notes")), "blend": p.get("blend") or "",
+        "description": nbsp(p["description"]),
+        "preparation": nbsp(p.get("preparation") or ""),
         "images": [{"src": img_url(p, im["file"]), "alt": im["alt"]} for im in p["images"]],
         "related": [{"name": o["name"], "url": f"/produkti/{o['slug']}/", "price": o.get("price"),
-                     "img": img_url(o, o["images"][0]["file"], mini=True)} for o in others],
+                     "img": img_url(o, next((im["file"] for im in o["images"] if im["file"] == o.get("cardImage")), o["images"][0]["file"]), mini=True)} for o in others],
     }
+
+
+def nbsp(text):
+    """Число и мерна единица да не се разделят на два реда (800 g, 10 капсули)."""
+    return re.sub(r"(\d) (g|kg|ml|мл|г|кг|капсули|бр\.)", "\\1\u00a0\\2", text or "")
 
 
 def json_for_script(obj):
@@ -117,9 +123,11 @@ def card(p):
     u = f"/produkti/{p['slug']}/"
     name = html.escape(p["name"])
     badge = f'<span class="c3">{html.escape(p["badge"])}</span>' if p.get("badge") else ""
+    # снимка за картата на началната страница: "cardImage" (име на файл) или първата снимка
+    cimg = next((im for im in p["images"] if im["file"] == p.get("cardImage")), p["images"][0])
     return (f'<article class="c2 card"><div class="c28" style="overflow: hidden">'
             f'<a href="{u}" aria-label="{name}" style="position: absolute; inset: 0; display: grid; place-items: center">'
-            f'<img src="{img_url(p, p["images"][0]["file"])}" alt="{html.escape(p["images"][0]["alt"])}" loading="lazy" '
+            f'<img src="{img_url(p, cimg["file"])}" alt="{html.escape(cimg["alt"])}" loading="lazy" '
             f'width="1200" height="1200" style="width: 84%; height: 92%; object-fit: contain; mix-blend-mode: multiply"></a>'
             f'{badge}{HEART_BTN}</div>'
             f'<div class="c5"><span class="c6">{html.escape(p["brand"])} · {html.escape(p["type"])}</span>'
