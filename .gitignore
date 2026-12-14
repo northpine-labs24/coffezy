@@ -1,0 +1,12 @@
+# PyCharm / JetBrains settings
+.idea/
+
+# Python leftovers
+__pycache__/
+*.pyc
+main.py
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
