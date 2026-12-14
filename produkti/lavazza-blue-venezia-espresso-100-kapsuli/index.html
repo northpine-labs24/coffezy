@@ -57,9 +57,9 @@ details[open] .p-chev{transform:rotate(180deg)}
 
 <!-- Gallery -->
 <section style="padding: 0 16px">
-<div style="background: #F1EDE8; border-radius: 28px; height: 360px; position: relative; overflow: hidden">
+<div style="background: {{p.galleryBg}}; border-radius: 28px; height: 360px; position: relative; overflow: hidden">
 <div class="p-row" ref="{{galRef}}" onScroll="{{onGal}}" style="display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory">
-<sc-for list="{{gallery}}" as="g" hint-placeholder-count="3"><img src="{{g.src}}" alt="{{g.alt}}" loading="{{g.loading}}" width="1200" height="1200" style="flex: none; width: 100%; height: 100%; object-fit: contain; padding: 20px; scroll-snap-align: center; mix-blend-mode: multiply"></sc-for>
+<sc-for list="{{gallery}}" as="g" hint-placeholder-count="3"><img src="{{g.src}}" alt="{{g.alt}}" loading="{{g.loading}}" width="1200" height="1200" style="flex: none; width: 100%; height: 100%; object-fit: contain; padding: {{p.galleryPad}}; scroll-snap-align: center; mix-blend-mode: {{p.galleryBlend}}"></sc-for>
 </div>
 <sc-if value="{{p.badge}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 14px; left: 14px; background: #9DBF73; color: #2B1A17; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px">{{p.badge}}</span></sc-if>
 <button aria-label="Добави в любими" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; display: grid; place-items: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2B1A17" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
@@ -97,7 +97,7 @@ details[open] .p-chev{transform:rotate(180deg)}
 </section>
 
 <!-- Retail bundles -->
-<sc-if value="{{retail}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showBundles}}" hint-placeholder-val="{{ true }}">
 <section style="padding: 20px 20px 0">
 <span style="font-size: 15px; font-weight: 600">Изберете пакет</span>
 <div role="radiogroup" aria-label="Пакет" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
@@ -166,7 +166,7 @@ details[open] .p-chev{transform:rotate(180deg)}
 <div class="p-row" style="display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 4px">
 <sc-for list="{{related}}" as="r" hint-placeholder-count="3">
 <a href="{{r.url}}" style="flex: none; width: 150px; background: #FFFFFF; border: 1px solid #EDE7E0; border-radius: 20px; padding: 6px 6px 12px; display: block">
-<div style="background: #F1EDE8; border-radius: 15px; height: 130px; display: grid; place-items: center; overflow: hidden"><img src="{{r.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 8px; mix-blend-mode: multiply"></div>
+<div style="background: {{r.bg}}; border-radius: 15px; height: 130px; display: grid; place-items: center; overflow: hidden"><img src="{{r.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: {{r.fit}}; padding: {{r.pad}}; mix-blend-mode: {{r.blendMode}}"></div>
 <span style="display: block; font-size: 14px; font-weight: 600; line-height: 1.25; margin: 8px 4px 0">{{r.name}}</span>
 <span style="display: block; font-size: 15px; font-weight: 600; margin: 4px 4px 0">{{r.priceText}}</span>
 </a>
@@ -208,7 +208,7 @@ class Component extends DCLogic {
     const intensity = Array.from({ length: 13 }, (_, i) => ({ color: i < (P.intensity || 0) ? '#A0522D' : '#E5DDD3' }));
     const imgs = P.images || [];
     const gallery = imgs.map((im, i) => ({ src: im.src, alt: im.alt, num: i + 1, loading: i === 0 ? 'eager' : 'lazy',
-      w: i === this.state.img ? '20px' : '6px', color: i === this.state.img ? dark : '#CEC2B6',
+      w: i === this.state.img ? '20px' : '6px', color: i === this.state.img ? (P.galleryBlend === 'normal' ? '#FFFFFF' : dark) : '#CEC2B6',
       go: () => { if (this.gal) this.gal.scrollTo({ left: i * this.gal.clientWidth, behavior: 'smooth' }); } }));
     const related = (P.related || []).map((r) => ({ ...r, priceText: money(r.price) }));
     const font = this.props.font ?? 'Commissioner';
@@ -220,15 +220,16 @@ class Component extends DCLogic {
       retail, b2b: !retail,
       toB2b: () => this.setState({ mode: 'b2b' }),
       toRetail: () => this.setState({ mode: 'retail' }),
-      bundleNote: cur.note,
+      bundleNote: P.single ? (P.unitNote || '') : cur.note,
+      showBundles: retail && !P.single,
       cartCount: this.state.cart,
-      addLabel: this.state.added ? 'Добавено в количката' : 'Добави ' + cur.label + ' в количката',
-      add: () => this.setState({ cart: this.state.cart + cur.count, added: true })
+      addLabel: this.state.added ? 'Добавено в количката' : (P.single ? 'Добави в количката' : 'Добави ' + cur.label + ' в количката'),
+      add: () => this.setState({ cart: this.state.cart + (P.single ? 1 : cur.count), added: true })
     };
   }
 }
 </script>
-<script>window.PRODUCT = {"name": "Lavazza BLUE Venezia Espresso – 100 капсули", "short": "Venezia Espresso", "category": "Капсули", "brandUpper": "LAVAZZA", "typeUpper": "КАПСУЛИ BLUE", "badge": "Ново", "pack": "100 капсули · 800 g", "price": null, "inStock": true, "intensity": 8, "roast": "Средно", "compatibility": "Lavazza BLUE", "notes": [], "hasNotes": false, "blend": "100% арабика", "description": "Venezia Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е 100% арабика, със средно изпичане и интензитет 8 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (800 g).", "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.", "images": [{"src": "/assets/produkti/lavazza-blue-venezia-espresso-100-kapsuli/01-kutiya.webp", "alt": "Lavazza BLUE Venezia Espresso – 100 капсули – кутия"}, {"src": "/assets/produkti/lavazza-blue-venezia-espresso-100-kapsuli/02-kapsula.webp", "alt": "Капсула Lavazza BLUE Venezia – отгоре"}], "related": [{"name": "Lavazza BLUE Milano Espresso – 100 капсули", "url": "/produkti/lavazza-blue-milano-espresso-100-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-blue-milano-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Napoli Espresso – 100 капсули", "url": "/produkti/lavazza-blue-napoli-espresso-100-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-blue-napoli-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Roma Espresso – 100 капсули", "url": "/produkti/lavazza-blue-roma-espresso-100-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-blue-roma-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Venezia Lungo – 100 капсули", "url": "/produkti/lavazza-blue-venezia-lungo-100-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-blue-venezia-lungo-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Capri Espresso – 100 капсули", "url": "/produkti/lavazza-blue-capri-espresso-100-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-blue-capri-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza Tales of Napoli – 10 капсули", "url": "/produkti/lavazza-tales-of-napoli-10-kapsuli/", "price": null, "img": "/assets/produkti/lavazza-tales-of-napoli-10-kapsuli/01-front-mini.webp"}]};</script>
+<script>window.PRODUCT = {"name": "Lavazza BLUE Venezia Espresso – 100 капсули", "short": "Venezia Espresso", "category": "Капсули", "brandUpper": "LAVAZZA", "typeUpper": "КАПСУЛИ BLUE", "badge": "Ново", "pack": "100 капсули · 800 g", "price": null, "inStock": true, "intensity": 8, "roast": "Средно", "compatibility": "Lavazza BLUE", "notes": [], "hasNotes": false, "blend": "100% арабика", "single": false, "unitNote": "", "galleryBg": "#F1EDE8", "galleryPad": "20px", "galleryBlend": "multiply", "description": "Venezia Espresso е от серията Tales of Italy на Lavazza BLUE – кафета, вдъхновени от италиански градове. Сместа е 100% арабика, със средно изпичане и интензитет 8 от 13.\n\nКапсулите са за кафемашини от системата Lavazza BLUE. В кутията има 100 капсули (800 g).", "preparation": "Поставете капсулата в кафемашина Lavazza BLUE и пригответе еспресо.", "images": [{"src": "/assets/produkti/lavazza-blue-venezia-espresso-100-kapsuli/01-kutiya.webp", "alt": "Lavazza BLUE Venezia Espresso – 100 капсули – кутия"}, {"src": "/assets/produkti/lavazza-blue-venezia-espresso-100-kapsuli/02-kapsula.webp", "alt": "Капсула Lavazza BLUE Venezia – отгоре"}], "related": [{"name": "Кафемашина Lavazza BLUE Elogy", "url": "/produkti/lavazza-blue-elogy-kafemashina/", "price": null, "bg": "#000000", "blendMode": "normal", "fit": "cover", "pad": "0px", "img": "/assets/produkti/lavazza-blue-elogy-kafemashina/01-otpred-espreso-mini.webp"}, {"name": "Lavazza BLUE Milano Espresso – 100 капсули", "url": "/produkti/lavazza-blue-milano-espresso-100-kapsuli/", "price": null, "bg": "#F1EDE8", "blendMode": "multiply", "fit": "contain", "pad": "8px", "img": "/assets/produkti/lavazza-blue-milano-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Napoli Espresso – 100 капсули", "url": "/produkti/lavazza-blue-napoli-espresso-100-kapsuli/", "price": null, "bg": "#F1EDE8", "blendMode": "multiply", "fit": "contain", "pad": "8px", "img": "/assets/produkti/lavazza-blue-napoli-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Roma Espresso – 100 капсули", "url": "/produkti/lavazza-blue-roma-espresso-100-kapsuli/", "price": null, "bg": "#F1EDE8", "blendMode": "multiply", "fit": "contain", "pad": "8px", "img": "/assets/produkti/lavazza-blue-roma-espresso-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Venezia Lungo – 100 капсули", "url": "/produkti/lavazza-blue-venezia-lungo-100-kapsuli/", "price": null, "bg": "#F1EDE8", "blendMode": "multiply", "fit": "contain", "pad": "8px", "img": "/assets/produkti/lavazza-blue-venezia-lungo-100-kapsuli/02-kapsula-mini.webp"}, {"name": "Lavazza BLUE Capri Espresso – 100 капсули", "url": "/produkti/lavazza-blue-capri-espresso-100-kapsuli/", "price": null, "bg": "#F1EDE8", "blendMode": "multiply", "fit": "contain", "pad": "8px", "img": "/assets/produkti/lavazza-blue-capri-espresso-100-kapsuli/02-kapsula-mini.webp"}]};</script>
 <script src="/js/dc-lite.js"></script>
 </body>
 </html>

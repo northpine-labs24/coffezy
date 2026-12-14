@@ -1,5 +1,45 @@
 [
   {
+    "slug": "lavazza-blue-elogy-kafemashina",
+    "brand": "Lavazza",
+    "name": "Кафемашина Lavazza BLUE Elogy",
+    "short": "Elogy",
+    "category": "Кафемашини",
+    "type": "кафемашина BLUE",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "Капсулна кафемашина за системата Lavazza BLUE",
+    "single": true,
+    "unitNote": "за 1 бр.",
+    "photoBg": "#000000",
+    "intensity": null,
+    "roast": null,
+    "compatibility": "Капсули Lavazza BLUE",
+    "blend": null,
+    "notes": [],
+    "description": "Lavazza BLUE Elogy е капсулна кафемашина за системата Lavazza BLUE – за дома и за офиса.\n\nСензорният панел има 6 готови избора: еспресо, еспресо лунго, лунго, свободна доза и две специалитетни напитки – 50 ml и 120 ml. С бутона Temperature Boost кафето става по-горещо.\n\nПоставката за чашата може да се свали по-ниско, за да се събере и по-голяма чаша.\n\nРаботи с капсули Lavazza BLUE.\n\nТехнически данни: [мощност, обем на резервоара за вода, размери, тегло, гаранция]",
+    "preparation": "Налейте вода в резервоара, поставете капсула Lavazza BLUE и изберете напитката от сензорния панел.",
+    "images": [
+      {
+        "file": "01-otpred-espreso",
+        "alt": "Кафемашина Lavazza BLUE Elogy с чаша еспресо"
+      },
+      {
+        "file": "02-otstrani",
+        "alt": "Кафемашина Lavazza BLUE Elogy – отстрани"
+      },
+      {
+        "file": "03-lungo",
+        "alt": "Кафемашина Lavazza BLUE Elogy с чаша лунго"
+      },
+      {
+        "file": "04-golyama-chasha",
+        "alt": "Кафемашина Lavazza BLUE Elogy с голяма чаша и свалена поставка"
+      }
+    ]
+  },
+  {
     "slug": "lavazza-blue-milano-espresso-100-kapsuli",
     "brand": "Lavazza",
     "name": "Lavazza BLUE Milano Espresso – 100 капсули",

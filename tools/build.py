@@ -76,10 +76,14 @@ def page_data(p, products):
         "inStock": bool(p.get("inStock")), "intensity": p.get("intensity") or 0,
         "roast": p.get("roast") or "", "compatibility": p.get("compatibility") or "",
         "notes": p.get("notes") or [], "hasNotes": bool(p.get("notes")), "blend": p.get("blend") or "",
+        "single": bool(p.get("single")), "unitNote": p.get("unitNote") or "",
+        "galleryBg": p.get("photoBg") or "#F1EDE8", "galleryPad": "0px" if p.get("photoBg") else "20px",
+        "galleryBlend": "normal" if p.get("photoBg") else "multiply",
         "description": nbsp(p["description"]),
         "preparation": nbsp(p.get("preparation") or ""),
         "images": [{"src": img_url(p, im["file"]), "alt": im["alt"]} for im in p["images"]],
-        "related": [{"name": o["name"], "url": f"/produkti/{o['slug']}/", "price": o.get("price"),
+        "related": [{"name": o["name"], "url": f"/produkti/{o['slug']}/", "price": o.get("price"), "bg": o.get("photoBg") or "#F1EDE8", "blendMode": "normal" if o.get("photoBg") else "multiply",
+                     "fit": "cover" if o.get("photoBg") else "contain", "pad": "0px" if o.get("photoBg") else "8px",
                      "img": img_url(o, next((im["file"] for im in o["images"] if im["file"] == o.get("cardImage")), o["images"][0]["file"]), mini=True)} for o in others],
     }
 
@@ -125,10 +129,12 @@ def card(p):
     badge = f'<span class="c3">{html.escape(p["badge"])}</span>' if p.get("badge") else ""
     # снимка за картата на началната страница: "cardImage" (име на файл) или първата снимка
     cimg = next((im for im in p["images"] if im["file"] == p.get("cardImage")), p["images"][0])
-    return (f'<article class="c2 card"><div class="c28" style="overflow: hidden">'
+    bg = f" background: {p['photoBg']};" if p.get("photoBg") else ""
+    size = "width: 100%; height: 100%; object-fit: cover" if p.get("photoBg") else "width: 84%; height: 92%; object-fit: contain"
+    return (f'<article class="c2 card"><div class="c28" style="overflow: hidden;{bg}">'
             f'<a href="{u}" aria-label="{name}" style="position: absolute; inset: 0; display: grid; place-items: center">'
             f'<img src="{img_url(p, cimg["file"])}" alt="{html.escape(cimg["alt"])}" loading="lazy" '
-            f'width="1200" height="1200" style="width: 84%; height: 92%; object-fit: contain; mix-blend-mode: multiply"></a>'
+            f'width="1200" height="1200" style="{size}; mix-blend-mode: {"normal" if p.get("photoBg") else "multiply"}"></a>'
             f'{badge}{HEART_BTN}</div>'
             f'<div class="c5"><span class="c6">{html.escape(p["brand"])} · {html.escape(p["type"])}</span>'
             f'<h3 class="c7"><a href="{u}">{name}</a></h3><div class="c8"><span class="c9">{money(p.get("price"))}</span>'
