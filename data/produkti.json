@@ -1,5 +1,41 @@
 [
   {
+    "slug": "lavazza-qualita-oro-30-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza Qualità Oro – 30 капсули",
+    "short": "Qualità Oro",
+    "category": "Капсули",
+    "type": "капсули",
+    "badge": null,
+    "price": null,
+    "inStock": true,
+    "pack": "30 капсули · 165 g",
+    "intensity": 8,
+    "roast": null,
+    "compatibility": "Nespresso® Original",
+    "blend": "100% арабика",
+    "notes": [
+      "Плодове",
+      "Цветя"
+    ],
+    "description": "Qualità Oro е кафе от 100% арабика, с елегантен профил с плодови и цветни нотки. Интензитетът е 8 от 13.\n\nКапсулите са в алуминий, съвместими с машини Nespresso® Original. Опаковката е MAXI PACK – 30 капсули (165 g), удобна за дома или офиса.\n\nLavazza не е свързана с Nespresso и не е одобрена или спонсорирана от нея.",
+    "preparation": "Поставете капсулата в машина, съвместима с Nespresso® Original.",
+    "images": [
+      {
+        "file": "01-otpred",
+        "alt": "Lavazza Qualità Oro, 30 капсули – кутия отпред"
+      },
+      {
+        "file": "02-otlyavo",
+        "alt": "Lavazza Qualità Oro, 30 капсули – кутия отляво"
+      },
+      {
+        "file": "03-otdyasno",
+        "alt": "Lavazza Qualità Oro, 30 капсули – кутия отдясно"
+      }
+    ]
+  },
+  {
     "slug": "lavazza-qualita-rossa-80-kapsuli",
     "brand": "Lavazza",
     "name": "Lavazza Qualità Rossa – 80 капсули",
