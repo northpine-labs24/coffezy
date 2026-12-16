@@ -225,7 +225,9 @@ class Component extends DCLogic {
       cartCount: Cart.count(),
       addLabel: this.state.added ? 'Добавено в количката' : (P.single ? 'Добави в количката' : 'Добави ' + cur.label + ' в количката'),
       add: () => {
+        const shot = this.gal ? this.gal.querySelectorAll('img')[this.state.img] : null;
         Cart.add({ slug: P.slug, name: P.name, pack: P.pack, img: P.img, price: P.price }, P.single ? 1 : cur.count);
+        Cart.feedback(shot, 'Добавено в количката');
         this.setState({ added: true });
       }
     };
