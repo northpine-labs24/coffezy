@@ -47,7 +47,7 @@ details[open] .p-chev{transform:rotate(180deg)}
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <button aria-label="Търсене" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #F3EDE6; display: grid; place-items: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2B1A17" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-<a href="#" aria-label="Количка, {{cartCount}} продукта" style="width: 44px; height: 44px; border-radius: 50%; background: #F3EDE6; display: grid; place-items: center; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1A17" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg><span style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #A0522D; color: #FFFFFF; font-size: 11px; font-weight: 600; display: grid; place-items: center; border: 2px solid #FFFFFF">{{cartCount}}</span></a>
+<a href="/kolichka/" data-cart-link aria-label="Количка" style="width: 44px; height: 44px; border-radius: 50%; background: #F3EDE6; display: grid; place-items: center; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1A17" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg><span class="cart-badge" style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #A0522D; color: #FFFFFF; font-size: 11px; font-weight: 600; display: none; place-items: center; border: 2px solid #FFFFFF">{{cartCount}}</span></a>
 </div>
 </header>
 </div>
@@ -222,14 +222,18 @@ class Component extends DCLogic {
       toRetail: () => this.setState({ mode: 'retail' }),
       bundleNote: P.single ? (P.unitNote || '') : cur.note,
       showBundles: retail && !P.single,
-      cartCount: this.state.cart,
+      cartCount: Cart.count(),
       addLabel: this.state.added ? 'Добавено в количката' : (P.single ? 'Добави в количката' : 'Добави ' + cur.label + ' в количката'),
-      add: () => this.setState({ cart: this.state.cart + (P.single ? 1 : cur.count), added: true })
+      add: () => {
+        Cart.add({ slug: P.slug, name: P.name, pack: P.pack, img: P.img, price: P.price }, P.single ? 1 : cur.count);
+        this.setState({ added: true });
+      }
     };
   }
 }
 </script>
 <script>window.PRODUCT = %%PRODUCT_JSON%%;</script>
+<script src="/js/cart.js"></script>
 <script src="/js/dc-lite.js"></script>
 </body>
 </html>

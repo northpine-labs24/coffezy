@@ -70,6 +70,7 @@ def img_url(p, file, mini=False):
 def page_data(p, products):
     others = [o for o in products if o["slug"] != p["slug"]][:6]
     return {
+        "slug": p["slug"], "img": img_url(p, p["images"][0]["file"], mini=True),
         "name": p["name"], "short": p["short"], "category": p["category"],
         "brandUpper": p["brand"].upper(), "typeUpper": p["type"].upper(),
         "badge": p.get("badge") or "", "pack": nbsp(p["pack"]), "price": p.get("price"),
