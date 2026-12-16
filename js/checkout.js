@@ -124,14 +124,22 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(order)
     }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      try { sessionStorage.setItem('coffezy.lastOrder', order.id); } catch (err) { /* без потвърждение с номер */ }
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+        return d;
+      });
+    }).then(function (d) {
+      var id = d.id || order.id;
+      try { sessionStorage.setItem('coffezy.lastOrder', id); } catch (err) { /* без потвърждение с номер */ }
       Cart.clear();
-      window.location.href = '/poruchka/blagodarim/';
-    }).catch(function () {
+      // Картово плащане: клиентът отива на защитената страница на Revolut и се връща на потвърждението.
+      window.location.href = d.checkoutUrl || ('/poruchka/blagodarim/?order=' + encodeURIComponent(id));
+    }).catch(function (err) {
       submit.disabled = false;
       submit.textContent = 'Изпрати поръчката';
-      showBanner('Не успяхме да изпратим поръчката. Количката ви е запазена – опитайте отново.');
+      showBanner(err.message && err.message.indexOf('HTTP') !== 0
+        ? err.message
+        : 'Не успяхме да изпратим поръчката. Количката ви е запазена – опитайте отново.');
     });
   });
 

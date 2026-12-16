@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админ панел – Coffezy</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#38180F;--ink:#2B1A17;--muted:#6A5D54;--clay:#A0522D;--green:#2F6B3C;--cream:#F3EDE6;--bg:#F7F3EE;--line:#EDE7E0;--red:#B3261E;--amber:#B26A00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Commissioner',system-ui,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:18px;font-weight:600;margin:0 0 14px}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* вход */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;width:min(400px,100%);display:grid;gap:14px}
+.login .brand{font-size:26px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.login .brand span{color:var(--clay)}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+input.t,select.t,textarea.t{height:46px;border:1px solid #DCD2C6;border-radius:14px;padding:0 14px;background:#fff;font-weight:400;font-size:15px}
+textarea.t{height:auto;min-height:80px;padding:12px 14px}
+input.t:focus,select.t:focus,textarea.t:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(160,82,45,.15)}
+.btn{height:46px;border:none;border-radius:999px;background:var(--green);color:#fff;font-weight:600;padding:0 22px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #DCD2C6}
+.btn.small{height:36px;padding:0 14px;font-size:14px}
+.err{color:var(--red);font-size:14px;min-height:18px}
+
+/* оформление */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside.side{background:var(--dark);color:#EADBC9;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+aside.side .logo{font-size:24px;font-weight:600;color:#fff;padding:4px 10px 22px}
+aside.side .logo span{color:#E3A877}
+aside.side .sec{font-size:11px;letter-spacing:.14em;color:#B79C86;padding:14px 12px 6px;font-weight:600}
+aside.side button.nav{display:flex;justify-content:space-between;align-items:center;width:100%;border:none;background:transparent;color:#EADBC9;text-align:left;padding:11px 12px;border-radius:12px;font-size:15px}
+aside.side button.nav:hover{background:rgba(255,255,255,.07)}
+aside.side button.nav.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+aside.side .cnt{font-size:12px;background:var(--clay);color:#fff;border-radius:999px;padding:2px 8px}
+aside.side .who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06)}
+aside.side .av{width:34px;height:34px;border-radius:50%;background:#E3A877;color:var(--dark);display:grid;place-items:center;font-weight:600}
+aside.side .out{margin-left:auto;background:none;border:none;color:#CDB9A5;font-size:13px;text-decoration:underline}
+main{padding:28px 32px 56px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-size:28px;font-weight:600;margin-top:6px;letter-spacing:-.02em}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+.stack{display:grid;gap:18px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#FBF8F4}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tbl{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--cream);color:var(--ink);white-space:nowrap}
+.pill.new{background:#FBE7D2;color:#7A3E10}
+.pill.confirmed,.pill.shipped{background:#E4EEF8;color:#1F4E7A}
+.pill.delivered,.pill.paid,.pill.cod.ok{background:#E3F1E6;color:#22582F}
+.pill.returned,.pill.cancelled,.pill.failed{background:#F8E1DE;color:var(--red)}
+.pill.pending,.pill.transfer,.pill.cod{background:#F3EDE6;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--cream);padding:5px;border-radius:999px;width:max-content;margin-bottom:16px}
+.tabs button{border:none;background:transparent;border-radius:999px;padding:9px 16px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(62,30,22,.08)}
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.todo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:none}
+input.num-in{width:96px;height:38px;border:1px solid #DCD2C6;border-radius:12px;padding:0 10px;text-align:right}
+input.num-in.low{border-color:var(--amber);background:#FFF8EC}
+.chk{width:20px;height:20px;accent-color:var(--green)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+
+/* изтегляне отстрани */
+.scrim{position:fixed;inset:0;background:rgba(43,26,23,.35);z-index:50}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:51;overflow-y:auto;padding:26px;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+.drawer .x{position:absolute;right:18px;top:18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;font-size:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:60;padding:20px}
+.modal .card{width:min(520px,100%);box-shadow:0 30px 70px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:999px;z-index:70;font-weight:600}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside.side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+  aside.side .logo{padding:0 10px 0 4px}
+  aside.side .sec,aside.side .who{display:none}
+  aside.side button.nav{width:auto;padding:8px 10px;font-size:14px}
+  main{padding:20px 16px 48px}
+  .grid4{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Вход -->
+<section id="login" class="login hidden">
+  <form id="loginForm" autocomplete="on">
+    <div class="brand">coffezy<span>.</span> <span class="muted" style="font-size:16px;font-weight:400">админ</span></div>
+    <label class="f">Потребителско име<input class="t" name="username" autocomplete="username" required></label>
+    <label class="f">Парола<input class="t" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" type="submit">Вход</button>
+  </form>
+</section>
+
+<!-- Админ -->
+<div id="app" class="app hidden">
+  <aside class="side">
+    <div class="logo">coffezy<span>.</span></div>
+    <div class="sec">АДМИН</div>
+    <button class="nav" data-view="dash">Табло</button>
+    <button class="nav" data-view="orders">Поръчки <span class="cnt" id="cntShip">0</span></button>
+    <button class="nav" data-view="products">Продукти</button>
+    <button class="nav" data-view="stock">Наличност</button>
+    <div class="who"><div class="av" id="avatar">А</div><div><div id="who" style="font-weight:600;color:#fff">Администратор</div><button class="out" id="logout">Изход</button></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="overlay"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- помощници ----------
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'class') e.className = attrs[k];
+      else if (k === 'on') Object.keys(attrs.on).forEach(function (ev) { e.addEventListener(ev, attrs.on[ev]); });
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    });
+    (kids || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+    });
+    return e;
+  }
+  function eur(v) { return v == null ? '—' : '€ ' + Number(v).toFixed(2).replace('.', ','); }
+  function dt(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString('bg-BG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Sofia' });
+  }
+  function dayLabel() {
+    return new Date().toLocaleDateString('bg-BG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Sofia' });
+  }
+  function hour() {
+    var h = Number(new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Sofia' }));
+    return h < 12 ? 'Добро утро' : h < 18 ? 'Добър ден' : 'Добър вечер';
+  }
+  var STATUS = { new: 'Нова', confirmed: 'Потвърдена', shipped: 'Изпратена', delivered: 'Доставена', returned: 'Върната', cancelled: 'Отказана' };
+  var PAY = { cod: 'Наложен платеж', transfer: 'Банков превод', card: 'Карта (Revolut)' };
+  var PAYST = { paid: 'платена', pending: 'чака плащане', cod: 'при доставка', transfer: 'по превод', failed: 'неуспешна' };
+  function statusPill(s) { return el('span', { class: 'pill ' + s }, [STATUS[s] || s]); }
+  function payPill(o) {
+    var st = o.payment_status;
+    return el('span', { class: 'pill ' + st }, [PAY[o.payment] + ' · ' + (PAYST[st] || st)]);
+  }
+  var toastT = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.add('hidden'); }, 2600);
+  }
+
+  // ---------- API ----------
+  function api(method, url, body) {
+    var opt = { method: method, headers: {}, credentials: 'same-origin' };
+    if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(url, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.status === 401 && url !== '/api/login') { showLogin(); throw new Error('Сесията изтече. Влезте отново.'); }
+        if (!r.ok) throw new Error(d.error || 'Грешка ' + r.status);
+        return d;
+      });
+    });
+  }
+
+  // ---------- състояние ----------
+  var state = { view: 'dash', orderFilter: 'all', products: [], stockOnly: false, user: '' };
+  var main = document.getElementById('main');
+
+  function showLogin() {
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
+  }
+  function showApp() {
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('who').textContent = state.user;
+    document.getElementById('avatar').textContent = (state.user || 'А').charAt(0).toUpperCase();
+    go(state.view);
+  }
+
+  function setNav() {
+    document.querySelectorAll('button.nav').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-view') === state.view);
+    });
+  }
+  function go(view) {
+    state.view = view;
+    setNav();
+    main.innerHTML = '';
+    if (view === 'dash') return renderDash();
+    if (view === 'orders') return renderOrders();
+    if (view === 'products') return renderProducts();
+    if (view === 'stock') return renderStock();
+  }
+  document.querySelectorAll('button.nav').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-view')); });
+  });
+
+  function loadShipCount() {
+    api('GET', '/api/summary').then(function (s) {
+      document.getElementById('cntShip').textContent = s.toShip;
+      document.getElementById('cntShip').classList.toggle('hidden', !s.toShip);
+    }).catch(function () {});
+  }
+
+  // ---------- Табло ----------
+  function renderDash() {
+    var head = el('div', { class: 'top' }, [
+      el('div', null, [el('h1', null, [hour() + ', ' + (state.user || '')]), el('div', { class: 'muted' }, [dayLabel()])]),
+    ]);
+    main.appendChild(head);
+    var kpis = el('div', { class: 'grid4', id: 'kpis' });
+    main.appendChild(kpis);
+    var two = el('div', { class: 'two' }, [
+      el('div', { class: 'card' }, [el('h2', null, ['Нужно действие']), el('div', { id: 'todo' })]),
+      el('div', { class: 'card' }, [el('h2', null, ['Последни поръчки']), el('div', { class: 'tbl', id: 'recent' })]),
+    ]);
+    main.appendChild(two);
+    api('GET', '/api/summary').then(function (s) {
+      document.getElementById('cntShip').textContent = s.toShip;
+      document.getElementById('cntShip').classList.toggle('hidden', !s.toShip);
+      kpis.innerHTML = '';
+      [
+        ['Продажби днес', eur(s.salesToday), 'без отказани'],
+        ['Поръчки днес', String(s.ordersToday), ''],
+        ['Чакат изпращане', String(s.toShip), 'нови и потвърдени'],
+        ['Средна поръчка', eur(s.avgOrder), 'последните 30 дни'],
+      ].forEach(function (k) {
+        kpis.appendChild(el('div', { class: 'card kpi' }, [
+          el('div', { class: 'l' }, [k[0]]), el('div', { class: 'v' }, [k[1]]), el('div', { class: 's' }, [k[2]])]));
+      });
+      var todo = document.getElementById('todo');
+      todo.innerHTML = '';
+      if (s.toShip) todo.appendChild(todoRow(s.toShip + ' поръчки за изпращане', 'Виж поръчките', function () { go('orders'); }));
+      if (s.lowStock.length) todo.appendChild(todoRow(s.lowStock.length + ' продукта с ниска наличност',
+        s.lowStock.map(function (p) { return p.name; }).join(', '), function () { go('stock'); }));
+      if (!todo.childNodes.length) todo.appendChild(el('div', { class: 'empty' }, ['Няма нищо, което чака действие.']));
+      var recent = document.getElementById('recent');
+      recent.innerHTML = '';
+      recent.appendChild(ordersTable(s.recent, true));
+    }).catch(function (e) { toast(e.message); });
+  }
+  function todoRow(title, sub, onClick) {
+    return el('div', { class: 'todo' }, [
+      el('div', null, [el('div', { style: 'font-weight:600' }, [title]), el('div', { class: 'muted', style: 'font-size:13px' }, [sub])]),
+      el('button', { class: 'btn ghost small', on: { click: onClick } }, ['Отвори']),
+    ]);
+  }
+
+  // ---------- Поръчки ----------
+  function renderOrders() {
+    main.appendChild(el('div', { class: 'top' }, [el('div', null, [el('h1', null, ['Поръчки'])])]));
+    var tabs = el('div', { class: 'tabs' });
+    [['all', 'Всички'], ['ship', 'За изпращане'], ['new', 'Нови'], ['shipped', 'Изпратени'], ['returned', 'Върнати']].forEach(function (t) {
+      tabs.appendChild(el('button', { class: state.orderFilter === t[0] ? 'on' : '', on: { click: function () { state.orderFilter = t[0]; go('orders'); } } }, [t[1]]));
+    });
+    main.appendChild(tabs);
+    var box = el('div', { class: 'card tbl' }, [el('div', { class: 'empty' }, ['Зареждане…'])]);
+    main.appendChild(box);
+    api('GET', '/api/orders?status=' + (state.orderFilter === 'all' ? '' : state.orderFilter)).then(function (rows) {
+      box.innerHTML = '';
+      box.appendChild(ordersTable(rows, false));
+    }).catch(function (e) { box.innerHTML = ''; box.appendChild(el('div', { class: 'err' }, [e.message])); });
+  }
+  function ordersTable(rows, compact) {
+    if (!rows.length) return el('div', { class: 'empty' }, ['Още няма поръчки.']);
+    var t = el('table', null, [
+      el('thead', null, [el('tr', null, [
+        el('th', null, ['№']), el('th', null, ['Дата']), el('th', null, ['Клиент']),
+        el('th', null, ['Плащане']), el('th', { class: 'num' }, ['Сума']), el('th', null, ['Статус'])])]),
+      el('tbody', null, rows.map(function (o) {
+        return el('tr', { class: 'click', on: { click: function () { openOrder(o.id); } } }, [
+          el('td', null, [el('b', null, [o.id])]),
+          el('td', { class: 'muted' }, [dt(o.created_at)]),
+          el('td', null, [o.customer.name]),
+          el('td', null, [payPill(o)]),
+          el('td', { class: 'num' }, [eur(o.total)]),
+          el('td', null, [statusPill(o.status)]),
+        ]);
+      })),
+    ]);
+    return t;
+  }
+
+  function openOrder(id) {
+    api('GET', '/api/orders').then(function (rows) {
+      var o = rows.filter(function (r) { return r.id === id; })[0];
+      if (!o) throw new Error('Няма такава поръчка.');
+      drawer(o);
+    }).catch(function (e) { toast(e.message); });
+  }
+  function drawer(o) {
+    var overlay = document.getElementById('overlay');
+    overlay.innerHTML = '';
+    var sel = el('select', { class: 't' }, Object.keys(STATUS).map(function (k) {
+      return el('option', { value: k, selected: o.status === k ? true : null }, [STATUS[k]]);
+    }));
+    var save = el('button', { class: 'btn small', on: { click: function () {
+      save.disabled = true;
+      api('PATCH', '/api/orders/' + o.id, { status: sel.value }).then(function () {
+        toast('Статусът е записан.'); close(); go(state.view);
+      }).catch(function (e) { toast(e.message); save.disabled = false; });
+    } } }, ['Запази статуса']);
+    var panel = el('div', { class: 'drawer' }, [
+      el('button', { class: 'btn ghost small x', on: { click: close } }, ['Затвори']),
+      el('div', { class: 'muted', style: 'font-size:13px' }, ['Поръчка']),
+      el('h1', null, [o.id]),
+      el('div', { style: 'margin-bottom:16px' }, [statusPill(o.status), ' ', payPill(o)]),
+      el('div', { class: 'box' }, [el('h2', null, ['Клиент']), el('div', { class: 'kv' }, [
+        el('div', null, ['Име']), el('div', null, [o.customer.name]),
+        el('div', null, ['Телефон']), el('div', null, [o.customer.phone]),
+        el('div', null, ['Имейл']), el('div', null, [o.customer.email]),
+      ])]),
+      el('div', { class: 'box' }, [el('h2', null, ['Доставка']), el('div', { class: 'kv' }, [
+        el('div', null, ['Начин']), el('div', null, [o.delivery.method === 'office' ? 'До офис на куриер' : 'До адрес']),
+        el('div', null, ['Град']), el('div', null, [o.delivery.city]),
+        el('div', null, ['Адрес']), el('div', null, [o.delivery.address]),
+      ])]),
+      o.note ? el('div', { class: 'box' }, [el('h2', null, ['Бележка от клиента']), el('div', null, [o.note])]) : null,
+      el('div', { class: 'box' }, [el('h2', null, ['Продукти']), el('table', null, [el('tbody', null, o.items.map(function (it) {
+        return el('tr', null, [el('td', null, [it.name, el('div', { class: 'muted', style: 'font-size:13px' }, [it.pack])]),
+          el('td', { class: 'num' }, [it.qty + ' ×']), el('td', { class: 'num' }, [eur(it.price)])]);
+      }))]), el('div', { class: 'kv', style: 'margin-top:12px' }, [el('div', null, ['Общо']), el('div', { style: 'font-weight:600' }, [eur(o.total)])])]),
+      el('div', { class: 'box' }, [el('h2', null, ['Статус']), el('div', { class: 'act' }, [sel, save])]),
+    ]);
+    overlay.appendChild(el('div', { class: 'scrim', on: { click: close } }));
+    overlay.appendChild(panel);
+    function close() { overlay.innerHTML = ''; }
+  }
+
+  // ---------- Продукти ----------
+  function renderProducts() {
+    main.appendChild(el('div', { class: 'top' }, [
+      el('div', null, [el('h1', null, ['Продукти и цени']), el('div', { class: 'muted' }, ['Цените са на дребно, в евро за опаковка. Промените се записват при излизане от полето.'])]),
+      el('button', { class: 'btn', on: { click: newProduct } }, ['+ Нов продукт']),
+    ]));
+    var box = el('div', { class: 'card tbl' }, [el('div', { class: 'empty' }, ['Зареждане…'])]);
+    main.appendChild(box);
+    loadProducts(function () { paintProducts(box, false); });
+  }
+  function loadProducts(done) {
+    api('GET', '/api/products').then(function (rows) { state.products = rows; done(); })
+      .catch(function (e) { toast(e.message); });
+  }
+  function paintProducts(box, stockMode) {
+    box.innerHTML = '';
+    if (!state.products.length) { box.appendChild(el('div', { class: 'empty' }, ['Няма продукти.'])); return; }
+    var t = el('table', null, [el('thead', null, [el('tr', null, [
+      el('th', null, ['Продукт']), el('th', null, ['Категория']),
+      el('th', { class: 'num' }, ['Цена (дребно)']), el('th', { class: 'num' }, ['Наличност']),
+      el('th', null, ['Показан на сайта'])])]),
+    el('tbody', null, state.products.map(function (p) {
+      var price = el('input', { class: 'num-in', type: 'number', step: '0.01', min: '0', value: p.price_retail == null ? '' : p.price_retail, placeholder: '—' });
+      var stock = el('input', { class: 'num-in' + (p.stock != null && p.stock <= p.low_at ? ' low' : ''), type: 'number', min: '0', step: '1', value: p.stock == null ? '' : p.stock, placeholder: '—' });
+      var on = el('input', { class: 'chk', type: 'checkbox', checked: p.active ? true : null });
+      price.addEventListener('change', function () { patch(p.slug, { price_retail: price.value }); });
+      stock.addEventListener('change', function () { patch(p.slug, { stock: stock.value }); });
+      on.addEventListener('change', function () { patch(p.slug, { active: on.checked }); });
+      return el('tr', null, [
+        el('td', null, [el('div', { style: 'font-weight:600' }, [p.name]), el('div', { class: 'muted', style: 'font-size:13px' }, [p.pack])]),
+        el('td', null, [p.category]),
+        el('td', { class: 'num' }, [price]),
+        el('td', { class: 'num' }, [stock]),
+        el('td', null, [on]),
+      ]);
+    }))]);
+    box.appendChild(t);
+  }
+  function patch(slug, body) {
+    api('PATCH', '/api/products/' + encodeURIComponent(slug), body).then(function (p) {
+      state.products = state.products.map(function (x) { return x.slug === slug ? p : x; });
+      toast('Записано.');
+    }).catch(function (e) { toast(e.message); });
+  }
+  function newProduct() {
+    var overlay = document.getElementById('overlay');
+    overlay.innerHTML = '';
+    var f = {
+      name: el('input', { class: 't', required: true }),
+      slug: el('input', { class: 't', placeholder: 'lavazza-primer-10-kapsuli', required: true }),
+      category: el('input', { class: 't', placeholder: 'Капсули' }),
+      pack: el('input', { class: 't', placeholder: '10 капсули · 55 g' }),
+      price: el('input', { class: 't', type: 'number', step: '0.01', min: '0', placeholder: '0.00' }),
+      stock: el('input', { class: 't', type: 'number', min: '0', step: '1', placeholder: '0' }),
+    };
+    var msg = el('div', { class: 'err' });
+    var form = el('form', { class: 'card', on: { submit: function (e) {
+      e.preventDefault();
+      api('POST', '/api/products', {
+        name: f.name.value, slug: f.slug.value, category: f.category.value, pack: f.pack.value,
+        price_retail: f.price.value, stock: f.stock.value === '' ? null : f.stock.value,
+      }).then(function (p) {
+        state.products.push(p); overlay.innerHTML = ''; toast('Продуктът е добавен.'); go('products');
+      }).catch(function (err) { msg.textContent = err.message; });
+    } } }, [
+      el('h2', null, ['Нов продукт']),
+      el('div', { class: 'stack' }, [
+        el('label', { class: 'f' }, ['Име', f.name]), el('label', { class: 'f' }, ['Адрес (slug)', f.slug]),
+        el('label', { class: 'f' }, ['Категория', f.category]), el('label', { class: 'f' }, ['Опаковка', f.pack]),
+        el('label', { class: 'f' }, ['Цена на дребно (€)', f.price]), el('label', { class: 'f' }, ['Наличност', f.stock]),
+        msg,
+        el('div', { class: 'act', style: 'justify-content:flex-end' }, [
+          el('button', { type: 'button', class: 'btn ghost', on: { click: function () { overlay.innerHTML = ''; } } }, ['Отказ']),
+          el('button', { class: 'btn', type: 'submit' }, ['Добави']),
+        ]),
+      ]),
+    ]);
+    overlay.appendChild(el('div', { class: 'scrim', on: { click: function () { overlay.innerHTML = ''; } } }));
+    overlay.appendChild(el('div', { class: 'modal' }, [form]));
+  }
+
+  // ---------- Наличност ----------
+  function renderStock() {
+    main.appendChild(el('div', { class: 'top' }, [
+      el('div', null, [el('h1', null, ['Наличност']), el('div', { class: 'muted' }, ['Празното поле означава, че наличността още не е въведена. Продажбите намаляват наличността автоматично.'])]),
+      el('label', { class: 'act' }, [el('input', { class: 'chk', type: 'checkbox', checked: state.stockOnly ? true : null,
+        on: { change: function (e) { state.stockOnly = e.target.checked; go('stock'); } } }), 'Само ниските']),
+    ]));
+    var box = el('div', { class: 'card tbl' }, [el('div', { class: 'empty' }, ['Зареждане…'])]);
+    main.appendChild(box);
+    loadProducts(function () {
+      box.innerHTML = '';
+      var rows = state.products.filter(function (p) {
+        return !state.stockOnly || (p.stock != null && p.stock <= p.low_at);
+      });
+      if (!rows.length) { box.appendChild(el('div', { class: 'empty' }, ['Няма продукти за показване.'])); return; }
+      box.appendChild(el('table', null, [el('thead', null, [el('tr', null, [
+        el('th', null, ['Продукт']), el('th', { class: 'num' }, ['Наличност']), el('th', { class: 'num' }, ['Сигнал при под']), el('th', null, ['Статус'])])]),
+        el('tbody', null, rows.map(function (p) {
+          var st = p.stock == null ? el('span', { class: 'pill' }, ['не е въведена']) :
+            p.stock === 0 ? el('span', { class: 'pill returned' }, ['изчерпан']) :
+            p.stock <= p.low_at ? el('span', { class: 'pill new' }, ['ниска']) : el('span', { class: 'pill delivered' }, ['в наличност']);
+          var input = el('input', { class: 'num-in', type: 'number', min: '0', step: '1', value: p.stock == null ? '' : p.stock });
+          var low = el('input', { class: 'num-in', type: 'number', min: '0', step: '1', value: p.low_at });
+          input.addEventListener('change', function () { patch(p.slug, { stock: input.value }); setTimeout(function () { go('stock'); }, 400); });
+          low.addEventListener('change', function () { patch(p.slug, { low_at: low.value }); });
+          return el('tr', null, [
+            el('td', null, [el('div', { style: 'font-weight:600' }, [p.name]), el('div', { class: 'muted', style: 'font-size:13px' }, [p.pack])]),
+            el('td', { class: 'num' }, [input]),
+            el('td', { class: 'num' }, [low]),
+            el('td', null, [st]),
+          ]);
+        }))]));
+    });
+  }
+
+  // ---------- вход/изход ----------
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = document.getElementById('loginErr');
+    err.textContent = '';
+    api('POST', '/api/login', { username: f.username.value, password: f.password.value }).then(function (d) {
+      state.user = d.user; f.password.value = ''; showApp(); loadShipCount();
+    }).catch(function (x) { err.textContent = x.message; });
+  });
+  document.getElementById('logout').addEventListener('click', function () {
+    api('POST', '/api/logout', {}).catch(function () {}).then(function () { state.user = ''; showLogin(); });
+  });
+
+  // старт: има ли активна сесия?
+  fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.user) { state.user = d.user; showApp(); loadShipCount(); } else showLogin();
+  }).catch(showLogin);
+})();
+</script>
+</body>
+</html>

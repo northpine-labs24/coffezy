@@ -10,3 +10,6 @@ main.py
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# админ панел: база данни
+admin/data/

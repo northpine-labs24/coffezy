@@ -37,7 +37,8 @@ p{font-size:17px;line-height:1.6;color:#4A3B33;margin:0 auto;max-width:460px}
 </div>
 <script>
   try {
-    var id = sessionStorage.getItem('coffezy.lastOrder');
+    var fromUrl = new URLSearchParams(location.search).get('order');
+    var id = fromUrl || sessionStorage.getItem('coffezy.lastOrder');
     if (id) {
       var el = document.getElementById('order-id');
       el.textContent = 'Номер на поръчката: ' + id;
