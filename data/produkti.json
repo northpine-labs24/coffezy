@@ -1,5 +1,40 @@
 [
   {
+    "slug": "lavazza-qualita-rossa-80-kapsuli",
+    "brand": "Lavazza",
+    "name": "Lavazza Qualità Rossa – 80 капсули",
+    "short": "Qualità Rossa",
+    "category": "Капсули",
+    "type": "капсули",
+    "badge": "Ново",
+    "price": null,
+    "inStock": true,
+    "pack": "80 капсули · 456 g",
+    "intensity": 10,
+    "roast": null,
+    "compatibility": "Nespresso® Original",
+    "blend": null,
+    "notes": [
+      "Шоколад"
+    ],
+    "description": "Qualità Rossa е едно от класическите кафета на Lavazza, тук в алуминиеви капсули за машини Nespresso® Original. Вкусът е с нотки на шоколад, а интензитетът е 10 от 13.\n\nКутията е в голям формат – 80 капсули (456 g), удобна за всекидневна употреба у дома или в офиса.\n\nLavazza не е свързана с Nespresso и не е одобрена или спонсорирана от нея.",
+    "preparation": "Поставете капсулата в машина, съвместима с Nespresso® Original. Опаковката препоръчва кафето най-вече за еспресо (40 ml), а също и за ристрето (25 ml) и лунго (110 ml).",
+    "images": [
+      {
+        "file": "01-otpred",
+        "alt": "Lavazza Qualità Rossa, 80 капсули – кутия отпред"
+      },
+      {
+        "file": "02-otlyavo",
+        "alt": "Lavazza Qualità Rossa, 80 капсули – кутия отляво"
+      },
+      {
+        "file": "03-otdyasno",
+        "alt": "Lavazza Qualità Rossa, 80 капсули – кутия отдясно"
+      }
+    ]
+  },
+  {
     "slug": "lavazza-blue-elogy-kafemashina",
     "brand": "Lavazza",
     "name": "Кафемашина Lavazza BLUE Elogy",
