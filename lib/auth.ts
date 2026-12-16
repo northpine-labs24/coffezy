@@ -3,6 +3,14 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { sql } from './db'
 import { COOKIE, readSession, signSession, SESSION_HOURS } from './session'
+import { ensureSetup } from './bootstrap'
+
+export async function sessionSecret(): Promise<string> {
+  if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET
+  await ensureSetup()
+  const [r] = await sql`select value from settings where key = 'auth_secret'`
+  return r?.value as string
+}
 
 export type Role = 'admin' | 'warehouse' | 'sales'
 export type Section = 'dashboard' | 'orders' | 'products' | 'wholesale' | 'customers' | 'settings'
@@ -19,7 +27,7 @@ export const can = (role: Role, s: Section) => ACCESS[role].includes(s)
 /** Returns the signed-in, still-active user, or null. Checks the database on every request. */
 export async function currentUser(): Promise<AdminUser | null> {
   const jar = await cookies()
-  const claims = await readSession(jar.get(COOKIE)?.value)
+  const claims = await readSession(jar.get(COOKIE)?.value, await sessionSecret())
   if (!claims) return null
   const [u] = await sql<(AdminUser & { token_version: number; active: boolean })[]>`
     select id, email, name, role, token_version, active from users where id = ${claims.uid}`
@@ -36,7 +44,7 @@ export async function requireUser(section?: Section): Promise<AdminUser> {
 }
 
 export async function startSession(u: { id: number; role: Role; token_version: number }) {
-  const token = await signSession({ uid: u.id, role: u.role, tv: u.token_version })
+  const token = await signSession({ uid: u.id, role: u.role, tv: u.token_version }, await sessionSecret())
   const jar = await cookies()
   jar.set(COOKIE, token, {
     httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: SESSION_HOURS * 3600

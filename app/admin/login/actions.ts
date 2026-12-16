@@ -35,3 +35,27 @@ export async function logout() {
   await endSession()
   redirect('/admin/login')
 }
+
+/** Creates the very first admin. Works only while there are no users, and only for the e-mail set in ADMIN_EMAIL. */
+export async function createFirstAdmin(_: unknown, form: FormData): Promise<{ error?: string }> {
+  const allowed = (process.env.ADMIN_EMAIL || '').trim().toLowerCase()
+  const email = String(form.get('email') || '').trim().toLowerCase()
+  const name = String(form.get('name') || '').trim().slice(0, 80)
+  const password = String(form.get('password') || '')
+  if (!allowed) return { error: 'Във Vercel не е зададен ADMIN_EMAIL.' }
+  if (email !== allowed) return { error: 'Този имейл не е разрешен за първия администратор.' }
+  if (name.length < 2) return { error: 'Въведете име.' }
+  if (password.length < 12) return { error: 'Паролата трябва да е поне 12 символа.' }
+  if (password !== form.get('repeat')) return { error: 'Паролите не съвпадат.' }
+  const hash = await bcrypt.hash(password, 12)
+  const created = await sql.begin(async tx => {
+    await tx`select pg_advisory_xact_lock(724520)`
+    const [{ n }] = await tx`select count(*)::int as n from users`
+    if (n > 0) return null
+    const [u] = await tx`insert into users (email, name, password_hash, role, last_login_at) values (${email}, ${name}, ${hash}, 'admin', now()) returning id, role, token_version`
+    return u
+  })
+  if (!created) return { error: 'Вече има администратор. Влезте с вашия акаунт.' }
+  await startSession(created as never)
+  redirect('/admin')
+}
