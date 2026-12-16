@@ -12,16 +12,33 @@
 (function () {
   var KEY = 'coffezy.cart.v1';
 
+  // Първо localStorage (запазва се между сесиите), после sessionStorage, ако браузърът блокира първото.
+  var stores = [];
+  try { stores.push(window.localStorage); } catch (e) { /* блокирано */ }
+  try { stores.push(window.sessionStorage); } catch (e) { /* блокирано */ }
+  var memory = null;
+
   function read() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      var list = raw ? JSON.parse(raw) : [];
-      return Array.isArray(list) ? list : [];
-    } catch (e) { return []; }
+    if (memory) return memory;
+    for (var i = 0; i < stores.length; i++) {
+      try {
+        var raw = stores[i].getItem(KEY);
+        if (raw != null) {
+          var list = JSON.parse(raw);
+          return Array.isArray(list) ? list : [];
+        }
+      } catch (e) { /* пропускаме това хранилище */ }
+    }
+    return [];
   }
 
   function write(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* няма достъп до хранилището */ }
+    var saved = false;
+    var raw = JSON.stringify(list);
+    for (var i = 0; i < stores.length; i++) {
+      try { stores[i].setItem(KEY, raw); saved = true; break; } catch (e) { /* пълно или блокирано */ }
+    }
+    if (!saved) memory = list; // крайно решение: в паметта на страницата
     paint();
     window.dispatchEvent(new CustomEvent('cart:change'));
   }
