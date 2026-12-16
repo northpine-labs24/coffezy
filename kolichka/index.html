@@ -44,7 +44,7 @@ h1 span{color:#A0522D}
 .line{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#6A5D54;margin-bottom:12px}
 .line.total{color:#2B1A17;font-size:18px;font-weight:600;border-top:1px solid #EDE7E0;padding-top:16px;margin-top:6px}
 .note{font-size:13px;color:#8A7B70;line-height:1.5;margin:14px 0 0}
-.go{width:100%;height:54px;margin-top:20px;border:none;border-radius:999px;background:#E5DDD3;color:#6A5D54;font-size:16px;font-weight:600;cursor:not-allowed}
+.go{display:flex;align-items:center;justify-content:center;width:100%;height:54px;margin-top:20px;border:none;border-radius:999px;background:#2F6B3C;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer}
 .empty{background:#F3EDE6;border-radius:28px;padding:48px 28px;text-align:center;grid-column:1/-1}
 .empty p{margin:0 0 22px;color:#6A5D54;font-size:17px}
 .empty a{display:inline-flex;height:54px;align-items:center;padding:0 28px;border-radius:999px;background:#2F6B3C;color:#FFFFFF;font-weight:600}
@@ -79,8 +79,8 @@ h1 span{color:#A0522D}
       <div class="line"><span>Артикули</span><span id="n">0</span></div>
       <div class="line"><span>Доставка</span><span>при поръчка</span></div>
       <div class="line total"><span>Общо</span><span id="sum">0 €</span></div>
-      <button class="go" id="go" type="button" disabled>Към поръчката (скоро)</button>
-      <p class="note">Поръчката ще се завършва в следваща стъпка: адрес за доставка и начин на плащане. Цените се показват, когато са въведени.</p>
+      <a class="go" id="go" href="/poruchka/">Към поръчката</a>
+      <p class="note">Следва адрес за доставка и начин на плащане. Цените се показват, когато са въведени.</p>
     </aside>
 
     <div class="empty" id="empty" hidden>
