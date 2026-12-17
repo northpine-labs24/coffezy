@@ -20,7 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://coffezy.com"
-STATIC_PAGES = ["/", "/za-biznesa/"]
+STATIC_PAGES = ["/", "/za-biznesa/", "/kontakti/", "/dostavka-i-plashtane/", "/vrashtane/", "/obshti-usloviya/", "/poveritelnost/"]
 START, END = "<!-- ПРОДУКТИ:START -->", "<!-- ПРОДУКТИ:END -->"
 
 CART_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -174,13 +174,16 @@ def main():
     if problems:
         print("Има проблеми, нищо не е променено:\n  - " + "\n  - ".join(problems))
         sys.exit(1)
+    # Скритите продукти (hidden: true) не се публикуват: без страница, без карта на началната и в sitemap.
+    # Махнете hidden, когато цената и наличността са въведени.
+    shown = [p for p in products if not p.get("hidden")]
     template = open(path("tools", "product-template.html"), encoding="utf-8").read()
-    for p in products:
-        build_page(p, products, template)
+    for p in shown:
+        build_page(p, shown, template)
         print(f"  страница: /produkti/{p['slug']}/")
-    update_home(products)
-    update_sitemap(products)
-    print(f"Готово: {len(products)} продукт(а), начална страница и sitemap.xml са обновени.")
+    update_home(shown)
+    update_sitemap(shown)
+    print(f"Готово: {len(shown)} публикуван(и) продукт(а) от {len(products)}, начална страница и sitemap.xml са обновени.")
 
 
 if __name__ == "__main__":
