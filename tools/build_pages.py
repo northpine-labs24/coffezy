@@ -243,6 +243,74 @@ pages.append(dict(
 
   <h2>За бизнеса</h2>
   <p>За цени на едро и персонална оферта използвайте <a href="/za-biznesa/#zayavka">заявката за бизнеса</a>.</p>
+
+  <h2>Пишете ни</h2>
+  <style>
+    .cf{{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}}
+    .cf-form{{background:#FFFFFF;border:1px solid #EDE7E0;border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0}}
+    .cf-form label{{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#2B1A17;min-width:0}}
+    .cf-form .full{{grid-column:1/-1}}
+    .cf-form input,.cf-form select,.cf-form textarea{{width:100%;min-width:0;box-sizing:border-box;height:52px;border:1px solid #E5DDD3;border-radius:16px;padding:0 16px;background:#FFFFFF;font:inherit;font-size:16px;color:#2B1A17}}
+    .cf-form textarea{{height:140px;padding:14px 16px;resize:vertical}}
+    .cf-form input:focus,.cf-form select:focus,.cf-form textarea:focus{{outline:2px solid #2F6B3C;outline-offset:1px}}
+    .cf-check{{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:14px!important;font-weight:400!important;line-height:1.45;color:#6A5D54}}
+    .cf-check input{{width:20px!important;height:20px!important}}
+    .cf-check input{{width:20px;height:20px;margin:0;flex:none;accent-color:#2F6B3C}}
+    .cf-btn{{height:56px;border:none;border-radius:999px;background:#2F6B3C;color:#FFFFFF;font:inherit;font-size:16px;font-weight:600;cursor:pointer}}
+    .cf-note{{font-size:14px;color:#6A5D54;margin:0}}
+    .cf-msg{{display:none;font-size:15px;color:#2F6B3C;font-weight:600;margin:0}}
+    .cf-side p{{margin:0 0 14px;color:#6A5D54;line-height:1.55}}
+    @media (max-width:760px){{.cf{{grid-template-columns:1fr}}.cf-form{{grid-template-columns:1fr;padding:20px}}}}
+  </style>
+  <div class="cf">
+    <form class="cf-form" id="cf-form" novalidate>
+      <label>Тема
+        <select name="topic" required>
+          <option value="">Изберете</option>
+          <option>Въпрос за поръчка</option>
+          <option>Доставка</option>
+          <option>Връщане или замяна</option>
+          <option>Оферта за бизнеса</option>
+          <option>Друго</option>
+        </select>
+      </label>
+      <label>Номер на поръчка <span style="font-weight:400;color:#9A8E85">(по желание)</span>
+        <input type="text" name="order" placeholder="напр. CZ-1024">
+      </label>
+      <label>Име
+        <input type="text" name="name" placeholder="Име и фамилия" required autocomplete="name">
+      </label>
+      <label>Имейл
+        <input type="email" name="email" placeholder="you@example.bg" required autocomplete="email">
+      </label>
+      <label class="full">Телефон <span style="font-weight:400;color:#9A8E85">(по желание)</span>
+        <input type="tel" name="phone" placeholder="+359" autocomplete="tel">
+      </label>
+      <label class="full">Съобщение
+        <textarea name="message" placeholder="Напишете въпроса си" required></textarea>
+      </label>
+      <label class="full cf-check"><input type="checkbox" name="consent" required><span>Съгласен/на съм данните ми да бъдат използвани за отговор на запитването, съгласно <a href="/poveritelnost/" style="text-decoration:underline">Политиката за поверителност</a>.</span></label>
+      <button class="cf-btn full" type="submit">Изпратете съобщение</button>
+      <p class="cf-note full" id="cf-err" style="display:none;color:#A0522D"></p>
+      <p class="cf-msg full" id="cf-ok" role="status">Благодарим! Получихме съобщението ви и ще се свържем скоро.</p>
+    </form>
+  </div>
+  <script>
+    (function(){{
+      var f=document.getElementById('cf-form'); if(!f) return;
+      f.addEventListener('submit',function(e){{
+        e.preventDefault();
+        var err=document.getElementById('cf-err'), ok=document.getElementById('cf-ok');
+        err.style.display='none'; ok.style.display='none';
+        if(!f.checkValidity()){{
+          err.textContent='Моля, попълнете задължителните полета и отбележете съгласието.';
+          err.style.display='block'; f.reportValidity(); return;
+        }}
+        // Изпращането още не е включено: при свързан сървър тук ще се прати формата.
+        ok.style.display='block'; f.reset();
+      }});
+    }})();
+  </script>
 """))
 
 pages.append(dict(
