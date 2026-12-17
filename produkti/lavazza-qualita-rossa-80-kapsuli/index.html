@@ -42,22 +42,22 @@ button{font:inherit}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
 details[open] .p-chev{transform:rotate(180deg)}
 @media (min-width: 960px){
-  .pd-root{max-width: 1180px !important; padding: 0 32px}
-  .pd-wrap{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; row-gap: 0; align-items: start; margin-top: 8px}
+  .pd-root{max-width: 1320px !important; padding: 0 24px}
+  .pd-wrap{display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 64px; row-gap: 0; align-items: start; margin-top: 8px}
   .pd-media{grid-column: 1; grid-row: 1 / span 2}
   .pd-media section{padding: 0 !important}
-  .pd-media > section > div:first-child{height: 520px !important}
+  .pd-media > section > div:first-child{height: 600px !important; border-radius: 32px !important}
   .pd-info{display: contents}
   .pd-info > *{grid-column: 2; min-width: 0}
   .pd-info > section{padding-left: 0 !important; padding-right: 0 !important}
-  .pd-info > .pd-desc{grid-column: 1; grid-row: 3; padding-top: 28px !important}
+  .pd-info > .pd-desc{grid-column: 1; grid-row: 3; padding-top: 72px !important}
   .pd-info > section:first-child{padding-top: 0 !important}
   nav{padding-left: 0 !important}
-  .pd-pack{min-height: 50px !important; padding: 7px 12px !important; border-radius: 14px !important; gap: 10px !important}
-  .pd-pack > span:first-child{width: 18px !important; height: 18px !important; border-width: 6px !important}
-  .pd-pack strong{font-size: 14px !important}
-  .pd-pack > span:nth-child(2) > span{font-size: 12px !important}
-  .pd-bar{position: sticky !important; bottom: 24px !important; width: 526px; margin-left: auto !important; margin-top: 8px; background: #FFFFFF !important; border: 1px solid #EDE7E0 !important; border-radius: 28px !important; box-shadow: 0 18px 48px rgba(56,24,15,.16) !important; padding: 12px !important; z-index: 6}
+  .pd-pack{min-height: 0 !important; padding: 15px !important; border-radius: 20px !important; gap: 6px !important}
+  .pd-pack > span:first-child{width: 20px !important; height: 20px !important; border-width: 6px !important}
+  .pd-pack strong{font-size: 16px !important}
+  .pd-pack > span:nth-child(2) > span{font-size: 13px !important}
+  .pd-bar{position: static !important; width: auto !important; margin-left: 0 !important; margin-top: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; z-index: auto !important}
 }
 </style>
 <div class="pd-root" style="width: 100%; max-width: 520px; margin: 0 auto; font-family: '{{font}}', system-ui, sans-serif; color: #2B1A17; background: #FFFFFF">
