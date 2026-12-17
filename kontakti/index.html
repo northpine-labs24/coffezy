@@ -55,12 +55,12 @@ th{font-weight:600;color:#4A3B33}
   </header>
   <p class="crumbs"><a href="/">Начало</a> / Контакти</p>
 <style>
-  .ct{position:relative;left:50%;transform:translateX(-50%);width:min(1272px,calc(100vw - 48px));color:#2B1A17}
-  .ct-intro{padding:28px 0 32px;max-width:720px}
+  .ct{color:#2B1A17;width:100%}
+  .ct-intro{padding:28px 0 24px}
   .ct-intro h1{margin:0;font-size:clamp(34px,4.2vw,48px);color:#38180F}
   .ct-intro p{margin:12px 0 0;font-size:18px;line-height:1.55;color:#6A5D54}
   .ct-grid{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
-  .ct-form-wrap{flex:999 1 640px;min-width:0}
+  .ct-form-wrap{flex:1 1 100%;min-width:0}
   .ct-card{background:#FFFFFF;border:1px solid #EDE7E0;border-radius:28px;padding:32px 36px;box-shadow:0 20px 50px rgba(43,26,23,.06);display:flex;flex-direction:column;gap:22px}
   .ct-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .ct-head h2{margin:0;font-size:26px;letter-spacing:-.02em;color:#38180F}
@@ -106,7 +106,8 @@ th{font-weight:600;color:#4A3B33}
   .ct-steps b{width:32px;height:32px;border-radius:50%;background:#F3EDE6;display:grid;place-items:center;font-size:14px}
   .ct-steps strong{font-size:15px}
   .ct-steps small{font-size:14px;line-height:1.45;color:#6A5D54}
-  .ct-aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .ct-aside{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ct-biz{grid-column:1/-1}
   .ct-chan{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:20px;background:#F7F4F0;text-decoration:none;color:#2B1A17}
   .ct-chan small{font-size:12px;font-weight:600;letter-spacing:.06em;color:#71645B}
   .ct-chan strong{font-size:16px;font-weight:600;overflow-wrap:anywhere}
@@ -117,11 +118,11 @@ th{font-weight:600;color:#4A3B33}
   .ct-biz span{font-size:15px;font-weight:600;color:#E3A877}
   .ct-qa{padding-top:48px}
   .ct-qa h2{margin:0 0 16px;font-size:22px;letter-spacing:-.01em;color:#38180F}
-  .ct-qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ct-qa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .ct-qa-grid a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border:1px solid #EDE7E0;border-radius:18px;font-size:15px;font-weight:600;text-decoration:none;color:#2B1A17}
   .ct-qa-grid a:hover{border-color:#CEC2B6}
-  @media (max-width:900px){.ct-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-steps{grid-template-columns:1fr}}
-  @media (max-width:760px){.ct{width:auto;left:0;transform:none;margin:0 -24px;padding:0 0}.ct-card{padding:22px 18px}.ct-fields{grid-template-columns:1fr}.ct-done{padding:26px 20px}.ct-qa-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.ct-aside{grid-template-columns:1fr}}
+  @media (max-width:560px){.ct-card{padding:22px 18px}.ct-fields{grid-template-columns:1fr}.ct-done{padding:26px 20px}.ct-qa-grid{grid-template-columns:1fr}}
 </style>
 <div class="ct">
   <div class="ct-intro">
