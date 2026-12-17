@@ -145,8 +145,8 @@ details[open] .p-chev{transform:rotate(180deg)}
 <section style="padding: 22px 16px 0">
 <div style="background: #F3EDE6; border-radius: 24px; padding: 18px">
 <sc-if value="{{p.intensity}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600">Интензитет</span><span style="font-size: 15px; font-weight: 600; color: #A0522D">{{p.intensity}} / 13</span></div>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; margin-top: 10px">
-<sc-for list="{{intensity}}" as="n" hint-placeholder-count="13"><span style="height: 8px; border-radius: 999px; background: {{n.color}}"></span></sc-for>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; margin-top: 10px; align-items: center">
+<sc-for list="{{intensity}}" as="n" hint-placeholder-count="13"><svg viewBox="0 0 20 28" width="22" height="30" style="display: block; justify-self: center" aria-hidden="true"><g transform="rotate(18 10 14)"><ellipse cx="10" cy="14" rx="9" ry="13" fill="{{n.color}}"/><path d="M10 2.2C6.8 8.8 13.2 19.2 10 25.8" stroke="#F3EDE6" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></sc-for>
 </div></sc-if>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; font-size: 14px">
 <sc-if value="{{p.roast}}" hint-placeholder-val="{{ false }}"><div><span style="display: block; color: #6A5D54">Изпичане</span><strong style="font-weight: 600">{{p.roast}}</strong></div></sc-if>
