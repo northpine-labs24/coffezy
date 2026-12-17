@@ -3,8 +3,10 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: { default: 'Coffezy – онлайн магазин за кафе', template: '%s | Coffezy' },
-  description: 'Кафе на зърна, мляно, капсули и аксесоари от водещи марки – за дома и за бизнеса. Доставка с Еконт и Спиди.'
+  description: 'Кафе на зърна, мляно, капсули и аксесоари от водещи марки – за дома и за бизнеса. Доставка с Еконт и Спиди.',
+  manifest: '/site.webmanifest'
 }
+export const viewport = { themeColor: '#38180F' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
