@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Попълнете тук, когато имате данните.
 SITE = {
     "phone": "[телефон]",
-    "email": "[имейл]",
+    "email": "info@coffezy.com",
     "address": "[адрес]",
     "company": "[фирма ЕООД / ЕТ]",
     "eik": "[ЕИК]",

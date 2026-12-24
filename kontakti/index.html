@@ -219,7 +219,7 @@ th{font-weight:600;color:#4A3B33}
 
     <aside class="ct-aside">
       <a class="ct-chan" href="tel:[телефон]"><small>ТЕЛЕФОН</small><strong>[телефон]</strong><span>[работно време]</span></a>
-      <a class="ct-chan" href="mailto:[имейл]"><small>ИМЕЙЛ</small><strong>[имейл]</strong><span>Отговор до 1 работен ден</span></a>
+      <a class="ct-chan" href="mailto:info@coffezy.com"><small>ИМЕЙЛ</small><strong>info@coffezy.com</strong><span>Отговор до 1 работен ден</span></a>
       <div class="ct-chan"><small>АДРЕС</small><strong>[адрес]</strong><span>[фирма ЕООД / ЕТ] · ЕИК [ЕИК]</span></div>
       <a class="ct-biz" href="/za-biznesa/"><em>ЗА БИЗНЕСА</em><strong>Кафе за офис, ресторант или хотел?</strong><span>Заявете цена на едро →</span></a>
     </aside>
@@ -283,7 +283,7 @@ th{font-weight:600;color:#4A3B33}
       var endpoint = window.COFFEZY_CONTACT_ENDPOINT;
       if (!endpoint) {
         // Сървърът за изпращане още не е свързан: не показваме фалшиво потвърждение.
-        notice.textContent = 'Формата още не изпраща съобщения. Моля, пишете ни на [имейл] или се обадете на [телефон].';
+        notice.textContent = 'Формата още не изпраща съобщения. Моля, пишете ни на info@coffezy.com или се обадете на [телефон].';
         notice.classList.add('on');
         return;
       }
@@ -291,7 +291,7 @@ th{font-weight:600;color:#4A3B33}
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json().catch(function () { return {}; }); })
         .then(function (res) { showDone(data, res.ticket); })
         .catch(function () {
-          notice.textContent = 'Съобщението не можа да се изпрати. Опитайте пак или ни пишете на [имейл].';
+          notice.textContent = 'Съобщението не можа да се изпрати. Опитайте пак или ни пишете на info@coffezy.com.';
           notice.classList.add('on');
         });
     });
