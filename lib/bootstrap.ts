@@ -9,6 +9,8 @@ const DEFAULTS: Record<string, unknown> = {
   wholesale_min_order_qty: 20, offer_valid_days: 7, reminder_hours: 24, phone_required_for_delivery: true,
   bank_details: { iban: '[IBAN]', bank: '[Банка]', holder: 'Coffezy [ООД]' }, shop_email: '[имейл на магазина]', shop_phone: '[телефон]'
 }
+/** Products whose photos are high-resolution originals. All others use the drawn bag. */
+const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli']
 async function run() {
   await sql.begin(async tx => {
     await tx`select pg_advisory_xact_lock(724519)` // one instance at a time
@@ -22,6 +24,9 @@ async function run() {
     // Once: show the whole catalogue, which was first loaded hidden.
     const once = await tx`insert into settings (key, value) values ('migrated_visible', 'true'::jsonb) on conflict (key) do nothing returning key`
     if (once.length) for (const p of CATALOGUE) await tx`update products set active = true, description = ${p.description} where slug = ${p.slug} and retail_price = 0`
+    // Once: products with only small supplier thumbnails show the drawn bag until real photos arrive.
+    const imgOnce = await tx`insert into settings (key, value) values ('migrated_images_v1', 'true'::jsonb) on conflict (key) do nothing returning key`
+    if (imgOnce.length) await tx`update products set image = null where not (slug = any(${HIRES_IMAGES}))`
   })
 }
 
