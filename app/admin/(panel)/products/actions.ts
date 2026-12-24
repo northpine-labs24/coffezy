@@ -27,7 +27,6 @@ export async function saveProduct(_: unknown, form: FormData): Promise<{ error?:
   if (!parsed.success) return { error: parsed.error.issues.map(i => i.message).join(' · ') }
   const p = parsed.data
   const flags = { active: form.get('active') === 'on', wholesale_enabled: form.get('wholesale_enabled') === 'on' }
-  if (flags.active && p.retail_price <= 0) return { error: 'Въведете цена, преди да покажете продукта в сайта.' }
   const tiers: { min_qty: number; price: number }[] = []
   for (let i = 0; i < 6; i++) {
     const m = Number(form.get(`tier_min_${i}`)), pr = Number(String(form.get(`tier_price_${i}`) || '').replace(',', '.'))

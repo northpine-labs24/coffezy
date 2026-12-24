@@ -24,7 +24,9 @@ export default function ProductBuy({ p, freeOver }: { p: P; freeOver: number }) 
           <span className="badge" style={{ position: 'absolute', top: -10, right: 12, transform: 'rotate(8deg)', background: 'var(--caramel)', color: '#fff', height: 22, fontSize: 10, letterSpacing: '.06em' }}>НА ЕДРО</span>
         </div>
       )}
-      {mode === 'retail' ? (
+      {mode === 'retail' && p.retail_price <= 0 ? (
+        <div className="stack" style={{ gap: 10 }}><strong style={{ fontSize: 34 }}>Цена скоро</strong><span className="muted">Продуктът ще бъде наличен за поръчка скоро.</span></div>
+      ) : mode === 'retail' ? (
         <>
           <div className="row" style={{ alignItems: 'baseline', flexWrap: 'wrap' }}>
             <strong style={{ fontSize: 34 }}>{eur(price)}</strong>

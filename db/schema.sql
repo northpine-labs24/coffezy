@@ -179,3 +179,9 @@ create table if not exists newsletter (
   email text primary key,
   created_at timestamptz not null default now()
 );
+
+create table if not exists rate_limits (
+  key text primary key,
+  hits int not null,
+  resets_at timestamptz not null
+);

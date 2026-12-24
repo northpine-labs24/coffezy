@@ -70,7 +70,7 @@
 
 ## Пускане на сайта (DigitalOcean)
 
-App Platform, клон `app-nextjs`, build `npm run build`, run `npm start`, порт 8080, и Managed PostgreSQL. Променливи: `DATABASE_URL` (от базата), `ADMIN_EMAIL`, `SITE_URL`. При първото пускане сайтът сам създава таблиците и зарежда каталога от `lib/catalogue.json` – скрит, без цени и наличност. Продукт се показва в сайта едва след въведена цена.
+App Platform, клон `app-nextjs`, build `npm run build`, run `npm start`, порт 8080, и Managed PostgreSQL. Променливи: `DATABASE_URL` (от базата), `ADMIN_EMAIL`, `SITE_URL`. При първото пускане сайтът сам създава таблиците и зарежда каталога от `lib/catalogue.json` – без цени и наличност. Продукт без цена се вижда с „Цена скоро“ и не може да се поръча.
 
 ## Другият вариант (Vercel + Neon)
 

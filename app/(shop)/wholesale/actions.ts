@@ -9,6 +9,7 @@ import { productsWithTiers, getRequest } from '@/lib/wholesale'
 import { sendMail, esc } from '@/lib/mail'
 import { money } from '@/lib/format'
 import { round } from '@/lib/pricing'
+import { allow, TOO_MANY } from '@/lib/rate-limit'
 
 const Items = z.array(z.object({ product_id: z.number().int().positive(), qty: z.number().int().positive().max(100000) })).min(1).max(40)
 
@@ -42,6 +43,7 @@ export async function createRequest(raw: z.input<typeof Request>): Promise<{ err
   if (!p.success) return { error: p.error.issues[0].message }
   const d = p.data
   if (!validEik(d.eik)) return { error: 'ЕИК не е валиден – проверете цифрите.' }
+  if (!(await allow('wholesale', 10, 60))) return { error: TOO_MANY }
   const bad = await checkItems(d.items)
   if (bad) return { error: bad }
   const s = await getSettings()
@@ -119,7 +121,7 @@ export async function requestPersonal(token: string) {
 
 export async function emailOffer(token: string): Promise<{ ok: boolean }> {
   const req = /^[a-f0-9]{48}$/.test(token) ? await getRequest({ token }) : null
-  if (!req) return { ok: false }
+  if (!req || !(await allow('email-offer', 5, 60))) return { ok: false }
   const ok = await sendMail(req.r.email, `Вашата оферта № ${req.r.number} – Coffezy`, `<p>Офертата ви: ${money(req.totals.total)} с ДДС. <a href="${process.env.SITE_URL || ''}/offer/${token}">Отворете я тук</a>.</p>`)
   await sql`insert into request_events (request_id, kind, text) values (${req.r.id}, 'email', ${ok ? 'Офертата е изпратена на имейла на клиента' : 'Клиентът поиска офертата по имейл (имейлът не е настроен)'})`
   return { ok }

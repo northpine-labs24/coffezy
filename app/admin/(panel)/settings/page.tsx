@@ -63,7 +63,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               <td><strong>{u.name}</strong>{u.id === me.id && <span className="faint"> (вие)</span>}</td><td>{u.email}</td><td>{ROLE_LABEL[u.role as Role]}</td>
               <td className="faint">{u.last_login_at ? dateTime(u.last_login_at) : '—'}</td>
               <td><form action={toggleUser}><input type="hidden" name="id" value={u.id} /><button className="chip" disabled={u.id === me.id}>{u.active ? <Badge kind="green">Активен</Badge> : <Badge kind="grey">Спрян</Badge>}{u.id !== me.id && (u.active ? 'Спри' : 'Пусни')}</button></form></td>
-              <td><form action={resetUserPassword} className="row" style={{ gap: 6 }}><input type="hidden" name="id" value={u.id} /><input className="input" type="password" name="password" minLength={10} required placeholder="мин. 10 символа" autoComplete="new-password" style={{ height: 38, width: 160 }} /><button className="chip">Смени</button></form></td>
+              <td><form action={resetUserPassword} className="row" style={{ gap: 6 }}><input type="hidden" name="id" value={u.id} /><input className="input" type="password" name="password" minLength={12} required placeholder="мин. 10 символа" autoComplete="new-password" style={{ height: 38, width: 160 }} /><button className="chip">Смени</button></form></td>
             </tr>))}
           </tbody>
         </table></div>
@@ -71,7 +71,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <label className="label">Име<input className="input" name="name" required maxLength={80} /></label>
           <label className="label">Имейл<input className="input" name="email" type="email" required /></label>
           <label className="label">Роля<select className="select" name="role" defaultValue="warehouse"><option value="admin">Администратор</option><option value="warehouse">Склад</option><option value="sales">Търговец</option></select></label>
-          <label className="label">Начална парола<input className="input" name="password" type="password" minLength={10} required autoComplete="new-password" /></label>
+          <label className="label">Начална парола<input className="input" name="password" type="password" minLength={12} required autoComplete="new-password" /></label>
           <button className="btn btn-dark btn-sm" style={{ height: 48 }}>Добави</button>
         </form>
       </div>

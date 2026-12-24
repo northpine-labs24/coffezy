@@ -1,7 +1,6 @@
 import Link from 'next/link'
 
-/** A setting is shown to customers only once it has been filled in (placeholders look like "[телефон]"). */
-export const filled = (v?: string | null) => (v && !v.trim().startsWith('[') ? v.trim() : '')
+export { filled } from '@/lib/filled'
 
 export default function Info({ crumb, title, accent, lead, draft, children }: { crumb: string; title: string; accent: string; lead?: string; draft?: boolean; children: React.ReactNode }) {
   return (

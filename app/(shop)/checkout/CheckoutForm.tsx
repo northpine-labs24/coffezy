@@ -7,7 +7,7 @@ import Bag from '@/components/Bag'
 import { useCart, cartTotal, eur, FreeShip, CartLines } from '@/components/shop/Cart'
 import { createOrder } from './actions'
 
-type S = { free: number; office: number; address: number; cod: number; phoneReq: boolean }
+type S = { free: number; office: number; address: number; cod: number; phoneReq: boolean; bank: boolean }
 const DEL = [['econt_office', 'До офис на Еконт', 'Утре или вдругиден'], ['speedy_office', 'До офис на Спиди', 'Утре или вдругиден'], ['address', 'До адрес', '1–2 работни дни']] as const
 
 export default function CheckoutForm({ s }: { s: S }) {
@@ -87,7 +87,7 @@ export default function CheckoutForm({ s }: { s: S }) {
             <h2 style={{ fontSize: 20, color: 'var(--dark)', marginTop: 6 }}>Начин на плащане</h2>
             <div className="stack" style={{ gap: 10 }} role="radiogroup">
               <label className="radio-card"><input type="radio" name="pay" checked={f.payment_method === 'cod'} onChange={() => setF({ ...f, payment_method: 'cod' })} /><Icon name="cash" color="var(--caramel)" /><span style={{ flex: 1 }}><strong style={{ display: 'block' }}>Наложен платеж</strong><span className="muted" style={{ fontSize: 13 }}>Плащате при получаване</span></span><strong>+ {eur(s.cod)}</strong></label>
-              <label className="radio-card"><input type="radio" name="pay" checked={f.payment_method === 'bank'} onChange={() => setF({ ...f, payment_method: 'bank' })} /><Icon name="bank" color="var(--caramel)" /><span style={{ flex: 1 }}><strong style={{ display: 'block' }}>Банков превод</strong><span className="muted" style={{ fontSize: 13 }}>Изпращаме след получаване на плащането</span></span></label>
+              {s.bank && <label className="radio-card"><input type="radio" name="pay" checked={f.payment_method === 'bank'} onChange={() => setF({ ...f, payment_method: 'bank' })} /><Icon name="bank" color="var(--caramel)" /><span style={{ flex: 1 }}><strong style={{ display: 'block' }}>Банков превод</strong><span className="muted" style={{ fontSize: 13 }}>Изпращаме след получаване на плащането</span></span></label>}
             </div>
             <label className="check"><input type="checkbox" checked={f.invoice} onChange={set('invoice')} />Искам фактура</label>
             {f.invoice && (

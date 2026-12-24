@@ -22,7 +22,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound()
   const s = await getSettings()
   const related = (await listProducts({ cat: p.category, limit: 5 })).filter(r => r.id !== p.id).slice(0, 4)
-  const jsonLd = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, description: p.description, offers: { '@type': 'Offer', priceCurrency: 'EUR', price: Number(p.retail_price).toFixed(2), availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' } }
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, description: p.description, ...(Number(p.retail_price) > 0 && { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: Number(p.retail_price).toFixed(2), availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' } }) }
   return (
     <div className="wrap section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />

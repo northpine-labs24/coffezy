@@ -7,6 +7,10 @@ import { bundleDiscount, bundlePrice, deliveryFee, round } from '@/lib/pricing'
 import { validEik } from '@/lib/eik'
 import { sendMail, esc } from '@/lib/mail'
 import { money } from '@/lib/format'
+import { allow, TOO_MANY } from '@/lib/rate-limit'
+import { filled } from '@/lib/filled'
+
+class OutOfStock extends Error {}
 
 const Input = z.object({
   lines: z.array(z.object({ product_id: z.number().int().positive(), size: z.number().int().min(1).max(3), count: z.number().int().min(1).max(99) })).min(1).max(50),
@@ -32,7 +36,9 @@ export async function createOrder(raw: CheckoutInput): Promise<{ error?: string;
   const parsed = Input.safeParse(raw)
   if (!parsed.success) return { error: parsed.error.issues[0].message }
   const d = parsed.data
+  if (!(await allow('order', 10, 60))) return { error: TOO_MANY }
   const s = await getSettings()
+  if (d.payment_method === 'bank' && !filled(s.bank_details?.iban)) return { error: 'Банковият превод още не е наличен. Изберете наложен платеж.' }
   if (s.phone_required_for_delivery && d.phone.replace(/\D/g, '').length < 8) return { error: 'Куриерът изисква телефон за доставка.' }
   if (d.invoice && (!d.invoice_company || !validEik(d.invoice_eik) || !d.invoice_mol || !d.invoice_address)) return { error: 'Попълнете данните за фактура с валиден ЕИК.' }
   const ids = [...new Set(d.lines.map(l => l.product_id))]
@@ -41,6 +47,7 @@ export async function createOrder(raw: CheckoutInput): Promise<{ error?: string;
   for (const l of d.lines) {
     const p = products[l.product_id]
     if (!p) return { error: 'Някой от продуктите вече не се предлага. Обновете количката.' }
+    if (Number(p.retail_price) <= 0) return { error: `„${p.name}“ още няма цена и не може да се поръча.` }
     if (p.stock < l.size * l.count) return { error: `Няма достатъчна наличност от „${p.name}“ (остават ${p.stock}).` }
     const unit = bundlePrice(Number(p.retail_price), bundleDiscount(p as never, l.size), l.size)
     items.push({ p, qty: l.count, unit, line: round(unit * l.count), variant: l.size > 1 ? `пакет ${l.size} бр.` : null, packs: l.size * l.count })
@@ -63,12 +70,15 @@ export async function createOrder(raw: CheckoutInput): Promise<{ error?: string;
     })} returning id, number`
     for (const i of items) {
       await tx`insert into order_items (order_id, product_id, name, brand, variant, qty, unit_price, line_total) values (${o.id}, ${i.p.id}, ${i.p.name}, ${i.p.brand}, ${i.variant}, ${i.qty}, ${i.unit}, ${i.line})`
-      await tx`update products set stock = stock - ${i.packs} where id = ${i.p.id}`
+      // Checked again here, so two customers cannot buy the last pack at the same time.
+      const left = await tx`update products set stock = stock - ${i.packs} where id = ${i.p.id} and stock >= ${i.packs} returning id`
+      if (!left.length) throw new OutOfStock(i.p.name)
     }
     await tx`insert into order_events (order_id, kind, text) values (${o.id}, 'created', 'Поръчката е направена')`
     if (d.note) await tx`insert into order_events (order_id, kind, text) values (${o.id}, 'message', ${d.note})`
     return o
-  })
+  }).catch(e => { if (e instanceof OutOfStock) return null; throw e })
+  if (!order) return { error: 'Някой от продуктите току-що свърши. Обновете количката.' }
   const sent = await sendMail(d.email, `Поръчка № ${order.number} е приета – Coffezy`,
     `<p>Здравейте, ${esc(d.name)}!</p><p>Получихме поръчка № ${order.number} на стойност ${money(total)}.</p><p><a href="${process.env.SITE_URL || ''}/order/${token}">Вижте поръчката</a></p>`)
   if (sent) await sql`insert into order_events (order_id, kind, text) values (${order.id}, 'email', ${'Потвърждение до ' + d.email})`

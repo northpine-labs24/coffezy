@@ -16,9 +16,12 @@ async function run() {
     for (const [key, value] of Object.entries(DEFAULTS)) await tx`insert into settings (key, value) values (${key}, ${tx.json(value as never)}) on conflict (key) do nothing`
     await tx`insert into settings (key, value) values ('auth_secret', ${tx.json(crypto.randomBytes(48).toString('hex'))}) on conflict (key) do nothing`
     const [{ n }] = await tx`select count(*)::int as n from products`
-    // The real catalogue starts hidden, with no price or stock. Products are shown one by one from the admin panel.
+    // The real catalogue has no prices or stock yet. A product without a price can be seen ("Цена скоро") but not bought.
     if (n === 0) for (const p of CATALOGUE) await tx`insert into products (slug, name, brand, category, image, badge, description, retail_price, stock, active)
-      values (${p.slug}, ${p.name}, ${p.brand}, ${p.category}, ${p.image}, ${p.badge}, ${p.description}, 0, 0, false)`
+      values (${p.slug}, ${p.name}, ${p.brand}, ${p.category}, ${p.image}, ${p.badge}, ${p.description}, 0, 0, true)`
+    // Once: show the whole catalogue, which was first loaded hidden.
+    const once = await tx`insert into settings (key, value) values ('migrated_visible', 'true'::jsonb) on conflict (key) do nothing returning key`
+    if (once.length) for (const p of CATALOGUE) await tx`update products set active = true, description = ${p.description} where slug = ${p.slug} and retail_price = 0`
   })
 }
 

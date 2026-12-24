@@ -96,7 +96,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-blue-espresso-amabile-lungo-100-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza BLUE Espresso Amabile Lungo – 100 капсули. Опаковка: 100 капсули. Описанието се допълва.\n\nОпаковка: 100 капсули\nСъвместимост: Lavazza BLUE"
+  "description": "Опаковка: 100 капсули\nСъвместимост: Lavazza BLUE"
  },
  {
   "slug": "lavazza-blue-espresso-decaffeinato-100-kapsuli",
@@ -105,7 +105,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-blue-espresso-decaffeinato-100-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza BLUE Espresso Decaffeinato – 100 капсули. Опаковка: 100 капсули. Описанието се допълва.\n\nОпаковка: 100 капсули\nСъвместимост: Lavazza BLUE"
+  "description": "Опаковка: 100 капсули\nСъвместимост: Lavazza BLUE"
  },
  {
   "slug": "lavazza-qualita-oro-1-kg",
@@ -114,7 +114,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-oro-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-crema-e-aroma-1-kg",
@@ -123,7 +123,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-crema-e-aroma-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Crema e Aroma – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-qualita-rossa-1-kg",
@@ -132,7 +132,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-rossa-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-crema-e-gusto-classico-1-kg",
@@ -141,7 +141,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-crema-e-gusto-classico-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto Classico – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-crema-e-gusto-forte-1-kg",
@@ -150,7 +150,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-crema-e-gusto-forte-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto Forte – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-suerte-1-kg",
@@ -159,7 +159,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-suerte-1-kg.webp",
   "badge": null,
-  "description": "Lavazza Suerte – кафе на зърна, 1 кг. Опаковка: 1 кг. Описанието се допълва.\n\nОпаковка: 1 кг"
+  "description": "Опаковка: 1 кг"
  },
  {
   "slug": "lavazza-qualita-rossa-500-g",
@@ -168,7 +168,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-rossa-500-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – кафе на зърна, 500 г. Опаковка: 500 г. Описанието се допълва.\n\nОпаковка: 500 г"
+  "description": "Опаковка: 500 г"
  },
  {
   "slug": "lavazza-qualita-oro-250-g",
@@ -177,7 +177,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-oro-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – кафе на зърна, 250 г. Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-250-g",
@@ -186,7 +186,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-rossa-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – кафе на зърна, 250 г. Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-espresso-250-g",
@@ -195,7 +195,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-espresso-250-g.webp",
   "badge": null,
-  "description": "Lavazza Espresso – кафе на зърна, 250 г. Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-oro-500-g",
@@ -204,7 +204,7 @@
   "category": "beans",
   "image": "/assets/produkti/lavazza-qualita-oro-500-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – кафе на зърна, 500 г. Опаковка: 500 г. Описанието се допълва.\n\nОпаковка: 500 г"
+  "description": "Опаковка: 500 г"
  },
  {
   "slug": "lavazza-qualita-oro-250-g-100320020",
@@ -213,7 +213,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-oro-250-g-100320020.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-oro-dark-roast-250-g",
@@ -222,7 +222,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-oro-dark-roast-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro Dark Roast – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-250-g-100320030",
@@ -231,7 +231,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-rossa-250-g-100320030.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-250-g",
@@ -240,7 +240,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-250-g.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-espresso-250-g-100320050",
@@ -249,7 +249,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-espresso-250-g-100320050.webp",
   "badge": null,
-  "description": "Lavazza Espresso – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-decaffeinato-250-g",
@@ -258,7 +258,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-decaffeinato-250-g.webp",
   "badge": null,
-  "description": "Lavazza Decaffeinato – мляно кафе, 250 г (вакуум). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-2-250-g",
@@ -267,7 +267,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-rossa-2-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – мляно кафе, 2 × 250 г. Опаковка: 2 × 250 г. Описанието се допълва.\n\nОпаковка: 2 × 250 г"
+  "description": "Опаковка: 2 × 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-2-250-g",
@@ -276,7 +276,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-2-250-g.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – мляно кафе, 2 × 250 г. Опаковка: 2 × 250 г. Описанието се допълва.\n\nОпаковка: 2 × 250 г"
+  "description": "Опаковка: 2 × 250 г"
  },
  {
   "slug": "lavazza-caffe-espresso-2-250-g",
@@ -285,7 +285,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-caffe-espresso-2-250-g.webp",
   "badge": null,
-  "description": "Lavazza Caffè Espresso – мляно кафе, 2 × 250 г. Опаковка: 2 × 250 г. Описанието се допълва.\n\nОпаковка: 2 × 250 г"
+  "description": "Опаковка: 2 × 250 г"
  },
  {
   "slug": "lavazza-qualita-oro-2-250-g",
@@ -294,7 +294,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-oro-2-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – мляно кафе, 2 × 250 г. Опаковка: 2 × 250 г. Описанието се допълва.\n\nОпаковка: 2 × 250 г"
+  "description": "Опаковка: 2 × 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-3-250-g",
@@ -303,7 +303,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-rossa-3-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – мляно кафе, 3 × 250 г. Опаковка: 3 × 250 г. Описанието се допълва.\n\nОпаковка: 3 × 250 г"
+  "description": "Опаковка: 3 × 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-3-250-g",
@@ -312,7 +312,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-3-250-g.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – мляно кафе, 3 × 250 г. Опаковка: 3 × 250 г. Описанието се допълва.\n\nОпаковка: 3 × 250 г"
+  "description": "Опаковка: 3 × 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-forte-2-250-g",
@@ -321,7 +321,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-forte-2-250-g.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto Forte – мляно кафе, 2 × 250 г. Опаковка: 2 × 250 г. Описанието се допълва.\n\nОпаковка: 2 × 250 г"
+  "description": "Опаковка: 2 × 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-4-250-g",
@@ -330,7 +330,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-4-250-g.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – мляно кафе, 4 × 250 г. Опаковка: 4 × 250 г. Описанието се допълва.\n\nОпаковка: 4 × 250 г"
+  "description": "Опаковка: 4 × 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-4-250-g",
@@ -339,7 +339,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-rossa-4-250-g.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – мляно кафе, 4 × 250 г. Опаковка: 4 × 250 г. Описанието се допълва.\n\nОпаковка: 4 × 250 г"
+  "description": "Опаковка: 4 × 250 г"
  },
  {
   "slug": "lavazza-qualita-oro-250-g-100330010",
@@ -348,7 +348,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-oro-250-g-100330010.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – мляно кафе, 250 г (метална кутия). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-qualita-rossa-250-g-100330020",
@@ -357,7 +357,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-qualita-rossa-250-g-100330020.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – мляно кафе, 250 г (метална кутия). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-crema-e-gusto-250-g-100330030",
@@ -366,7 +366,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-crema-e-gusto-250-g-100330030.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – мляно кафе, 250 г (метална кутия). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-espresso-250-g-100330040",
@@ -375,7 +375,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-espresso-250-g-100330040.webp",
   "badge": null,
-  "description": "Lavazza Espresso – мляно кафе, 250 г (метална кутия). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-decaffeinato-250-g-100330050",
@@ -384,7 +384,7 @@
   "category": "ground",
   "image": "/assets/produkti/lavazza-decaffeinato-250-g-100330050.webp",
   "badge": null,
-  "description": "Lavazza Decaffeinato – мляно кафе, 250 г (метална кутия). Опаковка: 250 г. Описанието се допълва.\n\nОпаковка: 250 г"
+  "description": "Опаковка: 250 г"
  },
  {
   "slug": "lavazza-a-modo-mio-passionale-16-kapsuli",
@@ -393,7 +393,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-passionale-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Passionale – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-delizioso-16-kapsuli",
@@ -402,7 +402,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-delizioso-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Delizioso – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-intenso-16-kapsuli",
@@ -411,7 +411,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-intenso-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Intenso – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-dek-cremoso-16-kapsuli",
@@ -420,7 +420,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-dek-cremoso-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Dek Cremoso – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-lungo-dolce-16-kapsuli",
@@ -429,7 +429,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-lungo-dolce-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Lungo Dolce – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-qualita-rossa-16-kapsuli",
@@ -438,7 +438,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-qualita-rossa-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Qualità Rossa – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-crema-e-gusto-16-kapsuli",
@@ -447,7 +447,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-crema-e-gusto-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Crema e Gusto – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-qualita-oro-16-kapsuli",
@@ -456,7 +456,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-qualita-oro-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Qualità Oro – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-divino-16-kapsuli",
@@ -465,7 +465,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-divino-16-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Divino – 16 капсули. Опаковка: 16 капсули. Описанието се допълва.\n\nОпаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-delizioso-maxi-36-kapsuli",
@@ -474,7 +474,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-delizioso-maxi-36-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Delizioso Maxi – 36 капсули. Опаковка: 36 капсули. Описанието се допълва.\n\nОпаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-qualita-rossa-maxi-36-kapsuli",
@@ -483,7 +483,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-qualita-rossa-maxi-36-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Qualità Rossa Maxi – 36 капсули. Опаковка: 36 капсули. Описанието се допълва.\n\nОпаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-crema-e-gusto-maxi-36-kapsuli",
@@ -492,7 +492,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-crema-e-gusto-maxi-36-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Crema e Gusto Maxi – 36 капсули. Опаковка: 36 капсули. Описанието се допълва.\n\nОпаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli",
@@ -501,7 +501,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Qualità Oro Maxi – 36 капсули. Опаковка: 36 капсули. Описанието се допълва.\n\nОпаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-passionale-maxi-54-kapsuli",
@@ -510,7 +510,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-passionale-maxi-54-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Passionale Maxi – 54 капсули. Опаковка: 54 капсули. Описанието се допълва.\n\nОпаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-qualita-rossa-maxi-54-kapsuli",
@@ -519,7 +519,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-qualita-rossa-maxi-54-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Qualità Rossa Maxi – 54 капсули. Опаковка: 54 капсули. Описанието се допълва.\n\nОпаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-a-modo-mio-crema-e-gusto-maxi-54-kapsuli",
@@ -528,7 +528,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-a-modo-mio-crema-e-gusto-maxi-54-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza A Modo Mio Crema e Gusto Maxi – 54 капсули. Опаковка: 54 капсули. Описанието се допълва.\n\nОпаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "lavazza-qualita-oro-10-kapsuli",
@@ -537,7 +537,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-qualita-oro-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Qualità Oro – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-tierra-bio-10-kapsuli",
@@ -546,7 +546,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-tierra-bio-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Tierra Bio – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-espresso-ristretto-10-kapsuli",
@@ -555,7 +555,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-espresso-ristretto-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Espresso Ristretto – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-espresso-lungo-10-kapsuli",
@@ -564,7 +564,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-espresso-lungo-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Espresso Lungo – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-espresso-decaffeinato-10-kapsuli",
@@ -573,7 +573,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-espresso-decaffeinato-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Espresso Decaffeinato – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-espresso-classico-10-kapsuli",
@@ -582,7 +582,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-espresso-classico-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Espresso Classico – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-espresso-intenso-10-kapsuli",
@@ -591,7 +591,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-espresso-intenso-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Espresso Intenso – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-crema-e-gusto-classico-10-kapsuli",
@@ -600,7 +600,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-crema-e-gusto-classico-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto Classico – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-qualita-rossa-10-kapsuli",
@@ -609,7 +609,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-qualita-rossa-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-tales-of-italy-roma-10-kapsuli",
@@ -618,7 +618,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-tales-of-italy-roma-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Tales of Italy Roma – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-tales-of-italy-napoli-10-kapsuli",
@@ -627,7 +627,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-tales-of-italy-napoli-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Tales of Italy Napoli – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-vanilla-10-kapsuli",
@@ -636,7 +636,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-vanilla-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Vanilla – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-chocolate-10-kapsuli",
@@ -645,7 +645,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-chocolate-10-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Chocolate – 10 алуминиеви капсули, съвместими с Nespresso. Опаковка: 10 капсули. Описанието се допълва.\n\nОпаковка: 10 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 10 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-crema-e-gusto-30-kapsuli",
@@ -654,7 +654,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-crema-e-gusto-30-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – 30 алуминиеви капсули, съвместими с Nespresso. Опаковка: 30 капсули. Описанието се допълва.\n\nОпаковка: 30 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 30 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-qualita-rossa-30-kapsuli",
@@ -663,7 +663,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-qualita-rossa-30-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Qualità Rossa – 30 алуминиеви капсули, съвместими с Nespresso. Опаковка: 30 капсули. Описанието се допълва.\n\nОпаковка: 30 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 30 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "lavazza-crema-e-gusto-80-kapsuli",
@@ -672,7 +672,7 @@
   "category": "capsules",
   "image": "/assets/produkti/lavazza-crema-e-gusto-80-kapsuli.webp",
   "badge": null,
-  "description": "Lavazza Crema e Gusto – 80 алуминиеви капсули, съвместими с Nespresso. Опаковка: 80 капсули. Описанието се допълва.\n\nОпаковка: 80 капсули\nСъвместимост: Nespresso"
+  "description": "Опаковка: 80 капсули\nСъвместимост: Nespresso"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-smeg-cream-1-br",
@@ -681,7 +681,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-smeg-cream-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio SMEG Cream. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-smeg-red-1-br",
@@ -690,7 +690,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-smeg-red-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio SMEG Red. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-smeg-black-1-br",
@@ -699,7 +699,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-smeg-black-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio SMEG Black. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-jolie-evo-white-1-br",
@@ -708,7 +708,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-jolie-evo-white-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio Jolie Evo White. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-jolie-evo-red-1-br",
@@ -717,7 +717,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-jolie-evo-red-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio Jolie Evo Red. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-a-modo-mio-jolie-evo-black-1-br",
@@ -726,7 +726,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-a-modo-mio-jolie-evo-black-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza A Modo Mio Jolie Evo Black. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza A Modo Mio"
  },
  {
   "slug": "kafemashina-lavazza-lb-1200-classy-milk-1-br",
@@ -735,7 +735,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-lb-1200-classy-milk-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza LB 1200 Classy Milk. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza BLUE"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza BLUE"
  },
  {
   "slug": "kafemashina-lavazza-lb-300-classy-mini-eco-1-br",
@@ -744,7 +744,7 @@
   "category": "machines",
   "image": "/assets/produkti/kafemashina-lavazza-lb-300-classy-mini-eco-1-br.webp",
   "badge": null,
-  "description": "Кафемашина Lavazza LB 300 Classy Mini Eco. Опаковка: 1 бр.. Описанието се допълва.\n\nОпаковка: 1 бр.\nСъвместимост: Lavazza BLUE"
+  "description": "Опаковка: 1 бр.\nСъвместимост: Lavazza BLUE"
  },
  {
   "slug": "twinings-four-red-fruits-25-2-g",
@@ -753,7 +753,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-four-red-fruits-25-2-g.webp",
   "badge": null,
-  "description": "Twinings Four Red Fruits – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-earl-grey-25-2-g",
@@ -762,7 +762,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-earl-grey-25-2-g.webp",
   "badge": null,
-  "description": "Twinings Earl Grey – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-english-breakfast-25-2-g",
@@ -771,7 +771,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-english-breakfast-25-2-g.webp",
   "badge": null,
-  "description": "Twinings English Breakfast – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-wild-berry-25-2-g",
@@ -780,7 +780,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-wild-berry-25-2-g.webp",
   "badge": null,
-  "description": "Twinings Wild Berry – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-apple-cinnamon-raisins-25-2-g",
@@ -789,7 +789,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-apple-cinnamon-raisins-25-2-g.webp",
   "badge": null,
-  "description": "Twinings Apple, Cinnamon & Raisins – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-green-mint-25-1-5-g",
@@ -798,7 +798,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-mint-25-1-5-g.webp",
   "badge": null,
-  "description": "Twinings Green Mint – 25 × 1,5 г. Опаковка: 25 × 1,5 г. Описанието се допълва.\n\nОпаковка: 25 × 1,5 г"
+  "description": "Опаковка: 25 × 1,5 г"
  },
  {
   "slug": "twinings-green-lemon-25-1-6-g",
@@ -807,7 +807,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-lemon-25-1-6-g.webp",
   "badge": null,
-  "description": "Twinings Green Lemon – 25 × 1,6 г. Опаковка: 25 × 1,6 г. Описанието се допълва.\n\nОпаковка: 25 × 1,6 г"
+  "description": "Опаковка: 25 × 1,6 г"
  },
  {
   "slug": "twinings-green-cranberry-25-1-6-g",
@@ -816,7 +816,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-cranberry-25-1-6-g.webp",
   "badge": null,
-  "description": "Twinings Green Cranberry – 25 × 1,6 г. Опаковка: 25 × 1,6 г. Описанието се допълва.\n\nОпаковка: 25 × 1,6 г"
+  "description": "Опаковка: 25 × 1,6 г"
  },
  {
   "slug": "twinings-pure-green-25-2-g",
@@ -825,7 +825,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-pure-green-25-2-g.webp",
   "badge": null,
-  "description": "Twinings Pure Green – 25 × 2 г. Опаковка: 25 × 2 г. Описанието се допълва.\n\nОпаковка: 25 × 2 г"
+  "description": "Опаковка: 25 × 2 г"
  },
  {
   "slug": "twinings-green-metalna-kutiya-100-g",
@@ -834,7 +834,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-metalna-kutiya-100-g.webp",
   "badge": null,
-  "description": "Twinings Green (метална кутия) – 100 г. Опаковка: 100 г. Описанието се допълва.\n\nОпаковка: 100 г"
+  "description": "Опаковка: 100 г"
  },
  {
   "slug": "twinings-green-honey-lemon-25-1-6-g",
@@ -843,7 +843,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-honey-lemon-25-1-6-g.webp",
   "badge": null,
-  "description": "Twinings Green Honey Lemon – 25 × 1,6 г. Опаковка: 25 × 1,6 г. Описанието се допълва.\n\nОпаковка: 25 × 1,6 г"
+  "description": "Опаковка: 25 × 1,6 г"
  },
  {
   "slug": "twinings-green-cherry-vanilla-25-1-7-g",
@@ -852,7 +852,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-green-cherry-vanilla-25-1-7-g.webp",
   "badge": null,
-  "description": "Twinings Green Cherry Vanilla – 25 × 1,7 г. Опаковка: 25 × 1,7 г. Описанието се допълва.\n\nОпаковка: 25 × 1,7 г"
+  "description": "Опаковка: 25 × 1,7 г"
  },
  {
   "slug": "twinings-raspberry-pomegranate-20-2-g",
@@ -861,7 +861,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-raspberry-pomegranate-20-2-g.webp",
   "badge": null,
-  "description": "Twinings Raspberry & Pomegranate – 20 × 2 г. Опаковка: 20 × 2 г. Описанието се допълва.\n\nОпаковка: 20 × 2 г"
+  "description": "Опаковка: 20 × 2 г"
  },
  {
   "slug": "twinings-lemon-ginger-20-1-5-g",
@@ -870,7 +870,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-lemon-ginger-20-1-5-g.webp",
   "badge": null,
-  "description": "Twinings Lemon & Ginger – 20 × 1,5 г. Опаковка: 20 × 1,5 г. Описанието се допълва.\n\nОпаковка: 20 × 1,5 г"
+  "description": "Опаковка: 20 × 1,5 г"
  },
  {
   "slug": "twinings-strawberry-mango-20-2-g",
@@ -879,7 +879,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-strawberry-mango-20-2-g.webp",
   "badge": null,
-  "description": "Twinings Strawberry & Mango – 20 × 2 г. Опаковка: 20 × 2 г. Описанието се допълва.\n\nОпаковка: 20 × 2 г"
+  "description": "Опаковка: 20 × 2 г"
  },
  {
   "slug": "twinings-camomile-honey-vanilla-20-1-5-g",
@@ -888,7 +888,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-camomile-honey-vanilla-20-1-5-g.webp",
   "badge": null,
-  "description": "Twinings Camomile, Honey & Vanilla – 20 × 1,5 г. Опаковка: 20 × 1,5 г. Описанието се допълва.\n\nОпаковка: 20 × 1,5 г"
+  "description": "Опаковка: 20 × 1,5 г"
  },
  {
   "slug": "twinings-rooibos-strawberry-vanilla-20-2-g",
@@ -897,7 +897,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-rooibos-strawberry-vanilla-20-2-g.webp",
   "badge": null,
-  "description": "Twinings Rooibos Strawberry & Vanilla – 20 × 2 г. Опаковка: 20 × 2 г. Описанието се допълва.\n\nОпаковка: 20 × 2 г"
+  "description": "Опаковка: 20 × 2 г"
  },
  {
   "slug": "twinings-pure-camomile-20-1-g",
@@ -906,7 +906,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-pure-camomile-20-1-g.webp",
   "badge": null,
-  "description": "Twinings Pure Camomile – 20 × 1 г. Опаковка: 20 × 1 г. Описанието се допълва.\n\nОпаковка: 20 × 1 г"
+  "description": "Опаковка: 20 × 1 г"
  },
  {
   "slug": "twinings-pure-peppermint-20-2-g",
@@ -915,7 +915,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-pure-peppermint-20-2-g.webp",
   "badge": null,
-  "description": "Twinings Pure Peppermint – 20 × 2 г. Опаковка: 20 × 2 г. Описанието се допълва.\n\nОпаковка: 20 × 2 г"
+  "description": "Опаковка: 20 × 2 г"
  },
  {
   "slug": "twinings-orange-mango-cinnamon-20-2-g",
@@ -924,7 +924,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-orange-mango-cinnamon-20-2-g.webp",
   "badge": null,
-  "description": "Twinings Orange, Mango & Cinnamon – 20 × 2 г. Опаковка: 20 × 2 г. Описанието се допълва.\n\nОпаковка: 20 × 2 г"
+  "description": "Опаковка: 20 × 2 г"
  },
  {
   "slug": "twinings-energise-18-2-g",
@@ -933,7 +933,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-energise-18-2-g.webp",
   "badge": null,
-  "description": "Twinings Energise – 18 × 2 г. Опаковка: 18 × 2 г. Описанието се допълва.\n\nОпаковка: 18 × 2 г"
+  "description": "Опаковка: 18 × 2 г"
  },
  {
   "slug": "twinings-antioxidant-18-2-g",
@@ -942,7 +942,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-antioxidant-18-2-g.webp",
   "badge": null,
-  "description": "Twinings Antioxidant – 18 × 2 г. Опаковка: 18 × 2 г. Описанието се допълва.\n\nОпаковка: 18 × 2 г"
+  "description": "Опаковка: 18 × 2 г"
  },
  {
   "slug": "twinings-defence-18-2-g",
@@ -951,7 +951,7 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-defence-18-2-g.webp",
   "badge": null,
-  "description": "Twinings Defence – 18 × 2 г. Опаковка: 18 × 2 г. Описанието се допълва.\n\nОпаковка: 18 × 2 г"
+  "description": "Опаковка: 18 × 2 г"
  },
  {
   "slug": "twinings-focus-18-1-5-g",
@@ -960,6 +960,6 @@
   "category": "tea",
   "image": "/assets/produkti/twinings-focus-18-1-5-g.webp",
   "badge": null,
-  "description": "Twinings Focus – 18 × 1,5 г. Опаковка: 18 × 1,5 г. Описанието се допълва.\n\nОпаковка: 18 × 1,5 г"
+  "description": "Опаковка: 18 × 1,5 г"
  }
 ]

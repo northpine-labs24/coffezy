@@ -25,7 +25,7 @@ export async function saveSettings(form: FormData) {
   redirect('/admin/settings?ok=1')
 }
 
-const PW = z.string().min(10, 'Паролата трябва да е поне 10 символа').max(200)
+const PW = z.string().min(12, 'Паролата трябва да е поне 12 символа').max(200)
 export async function addUser(form: FormData) {
   await requireUser('settings')
   const p = z.object({ email: z.string().trim().toLowerCase().email(), name: z.string().trim().min(2).max(80), role: z.enum(['admin', 'warehouse', 'sales']), password: PW }).safeParse(Object.fromEntries(form))

@@ -16,8 +16,8 @@ export default function ProductCard({ p, i = 0 }: { p: ShopProduct; i?: number }
         <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>{p.brand} · {KIND[p.category]}</span>
         <h3><Link href={`/product/${p.slug}`}>{p.name}</Link></h3>
         <div className="foot">
-          <span className="price">{money(p.retail_price)}</span>
-          {p.stock > 0
+          <span className="price">{Number(p.retail_price) > 0 ? money(p.retail_price) : 'Цена скоро'}</span>
+          {Number(p.retail_price) <= 0 ? null : p.stock > 0
             ? <AddButton p={{ product_id: p.id, slug: p.slug, name: p.name, brand: p.brand, size: 1, unit: Number(p.retail_price), bag: p.bag_color, top: p.top_color, image: p.image }} />
             : <span className="badge b-grey">Изчерпан</span>}
         </div>
