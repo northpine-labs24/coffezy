@@ -24,7 +24,7 @@ create table if not exists products (
   slug text not null unique,
   name text not null,
   brand text not null default '',
-  category text not null check (category in ('beans','ground','capsules','accessories')),
+  category text not null check (category in ('beans','ground','capsules','tea','machines','accessories')),
   description text not null default '',
   image text,
   bag_color text not null default '#6E3A2B',

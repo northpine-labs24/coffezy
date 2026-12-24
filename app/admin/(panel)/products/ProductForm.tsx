@@ -23,7 +23,7 @@ export default function ProductForm({ p, tiers }: { p: P; tiers: { min_qty: numb
             {F('Име', 'name', { required: true, maxLength: 120 })}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               {F('Марка', 'brand', { maxLength: 60 })}
-              <label className="label">Категория<select className="select" name="category" defaultValue={p.category || 'beans'}><option value="beans">На зърна</option><option value="ground">Мляно</option><option value="capsules">Капсули</option><option value="accessories">Аксесоари</option></select></label>
+              <label className="label">Категория<select className="select" name="category" defaultValue={p.category || 'beans'}><option value="beans">На зърна</option><option value="ground">Мляно</option><option value="capsules">Капсули</option><option value="tea">Чай</option><option value="machines">Кафемашини</option><option value="accessories">Аксесоари</option></select></label>
               {F('Етикет (Ново, Промо…)', 'badge', { maxLength: 30 })}
             </div>
             {F('Адрес в сайта (slug)', 'slug', { required: true, pattern: '[a-z0-9-]{2,80}', title: 'латински малки букви, цифри и тире' })}

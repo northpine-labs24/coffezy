@@ -36,6 +36,7 @@ export default async function Home() {
           <h2 className="section-title">Най-новите<br /><span style={{ color: 'var(--caramel)' }}>продукти</span></h2>
           <Link href="/shop" className="btn btn-outline">Виж всички <Icon name="arrow" /></Link>
         </div>
+        {products.length === 0 && <p className="muted">Каталогът се подготвя.</p>}
         <div className="grid-products">{products.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div>
       </section>
       {bs.length > 0 && (

@@ -18,8 +18,8 @@ export const shortWhen = (d: Date | string) => {
 
 export const ordinal = (n: number) => `${n}-${n === 1 ? 'ва' : n === 2 ? 'ра' : 'та'} поръчка`
 
-export const CATEGORY: Record<string, string> = { beans: 'На зърна', ground: 'Мляно', capsules: 'Капсули', accessories: 'Аксесоари' }
-export const KIND: Record<string, string> = { beans: 'на зърна', ground: 'мляно', capsules: 'капсули', accessories: 'аксесоар' }
+export const CATEGORY: Record<string, string> = { beans: 'На зърна', ground: 'Мляно', capsules: 'Капсули', tea: 'Чай', machines: 'Кафемашини', accessories: 'Аксесоари' }
+export const KIND: Record<string, string> = { beans: 'на зърна', ground: 'мляно', capsules: 'капсули', tea: 'чай', machines: 'кафемашина', accessories: 'аксесоар' }
 export const STATUS: Record<string, [string, string]> = {
   new: ['Нова', 'brown'], processing: ['Обработва се', 'blue'], shipped: ['Изпратена', 'blue'],
   delivered: ['Доставена', 'grey'], returned: ['Върната', 'red'], cancelled: ['Отказана', 'red']

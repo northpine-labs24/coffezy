@@ -10,7 +10,7 @@ const Product = z.object({
   name: z.string().trim().min(2).max(120),
   slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,80}$/, 'Адресът може да съдържа само латински букви, цифри и тире'),
   brand: z.string().trim().max(60),
-  category: z.enum(['beans', 'ground', 'capsules', 'accessories']),
+  category: z.enum(['beans', 'ground', 'capsules', 'tea', 'machines', 'accessories']),
   description: z.string().max(5000),
   image: z.string().trim().max(500).refine(v => v === '' || /^(\/|https:\/\/)/.test(v), 'Снимката трябва да е път от /assets/ или https:// адрес'),
   badge: z.string().trim().max(30),
@@ -27,6 +27,7 @@ export async function saveProduct(_: unknown, form: FormData): Promise<{ error?:
   if (!parsed.success) return { error: parsed.error.issues.map(i => i.message).join(' · ') }
   const p = parsed.data
   const flags = { active: form.get('active') === 'on', wholesale_enabled: form.get('wholesale_enabled') === 'on' }
+  if (flags.active && p.retail_price <= 0) return { error: 'Въведете цена, преди да покажете продукта в сайта.' }
   const tiers: { min_qty: number; price: number }[] = []
   for (let i = 0; i < 6; i++) {
     const m = Number(form.get(`tier_min_${i}`)), pr = Number(String(form.get(`tier_price_${i}`) || '').replace(',', '.'))

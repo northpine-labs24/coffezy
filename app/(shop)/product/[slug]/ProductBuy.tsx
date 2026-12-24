@@ -6,7 +6,7 @@ import { useCart, eur } from '@/components/shop/Cart'
 import { bundlePrice, bundleDiscount } from '@/lib/pricing'
 
 type P = { id: number; slug: string; name: string; brand: string; retail_price: number; bundle2_discount: number; bundle3_discount: number; stock: number; bag_color: string; top_color: string; image: string | null; category: string; wholesale_enabled: boolean; wholesale_min: number }
-const word = (n: number, cat: string) => cat === 'capsules' ? (n === 1 ? '1 кутия' : `${n} кутии`) : cat === 'accessories' ? (n === 1 ? '1 бр.' : `${n} бр.`) : (n === 1 ? '1 кафе' : `${n} кафета`)
+const word = (n: number, cat: string) => cat === 'capsules' || cat === 'tea' ? (n === 1 ? '1 кутия' : `${n} кутии`) : cat === 'accessories' || cat === 'machines' ? (n === 1 ? '1 бр.' : `${n} бр.`) : (n === 1 ? '1 кафе' : `${n} кафета`)
 
 export default function ProductBuy({ p, freeOver }: { p: P; freeOver: number }) {
   const { add } = useCart()
