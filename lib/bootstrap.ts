@@ -10,7 +10,7 @@ const DEFAULTS: Record<string, unknown> = {
   bank_details: { iban: '[IBAN]', bank: '[Банка]', holder: 'Coffezy [ООД]' }, shop_email: '[имейл на магазина]', shop_phone: '[телефон]'
 }
 /** Products whose photos are high-resolution originals. All others use the drawn bag. */
-const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli']
+const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli', 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli']
 async function run() {
   await sql.begin(async tx => {
     await tx`select pg_advisory_xact_lock(724519)` // one instance at a time
@@ -30,6 +30,9 @@ async function run() {
     // Once more: the A Modo Mio Qualità Oro 16 photo from the original file.
     const img2 = await tx`insert into settings (key, value) values ('migrated_images_v2', 'true'::jsonb) on conflict (key) do nothing returning key`
     if (img2.length) await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-qualita-oro-16-kapsuli.webp' where slug = 'lavazza-a-modo-mio-qualita-oro-16-kapsuli'`
+    // And the Oro 36 Maxi photo.
+    const img3 = await tx`insert into settings (key, value) values ('migrated_images_v3', 'true'::jsonb) on conflict (key) do nothing returning key`
+    if (img3.length) await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli.webp' where slug = 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli'`
   })
 }
 
