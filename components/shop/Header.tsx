@@ -13,7 +13,7 @@ export default function Header() {
       <div className="bar">
         <Link href="/" aria-label="Coffezy – начало"><img src="/assets/coffezy-logo.png" alt="Coffezy" style={{ height: 30 }} /></Link>
         <nav className={'shop-nav' + (menu ? ' open' : '')} aria-label="Основно меню" onClick={() => setMenu(false)}>
-          <Link href="/shop">Магазин</Link><Link href="/shop?cat=beans">На зърна</Link><Link href="/shop?cat=capsules">Капсули</Link><Link href="/wholesale">За бизнеса</Link><Link href="/#contacts">Контакти</Link>
+          <Link href="/shop">Магазин</Link><Link href="/shop?cat=beans">На зърна</Link><Link href="/shop?cat=capsules">Капсули</Link><Link href="/wholesale">За бизнеса</Link><Link href="/kontakti">Контакти</Link>
         </nav>
         <div className="row" style={{ gap: 8 }}>
           <Link href="/shop" className="icon-btn" aria-label="Търсене"><Icon name="search" size={19} /></Link>

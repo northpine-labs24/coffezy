@@ -98,7 +98,7 @@ export default function CheckoutForm({ s }: { s: S }) {
                 <label className="label">Адрес на фирмата<input className="input" value={f.invoice_address} onChange={set('invoice_address')} required /></label>
               </div>
             )}
-            <label className="check"><input type="checkbox" checked={f.terms} onChange={set('terms')} />Приемам общите условия и политиката за поверителност</label>
+            <label className="check"><input type="checkbox" checked={f.terms} onChange={set('terms')} /><span>Приемам <a href="/obshti-usloviya" target="_blank" style={{ textDecoration: 'underline' }}>общите условия</a> и <a href="/poveritelnost" target="_blank" style={{ textDecoration: 'underline' }}>политиката за поверителност</a></span></label>
             {err && <div className="alert alert-err" role="alert">{err}</div>}
             <div className="between" style={{ marginTop: 6, flexWrap: 'wrap' }}>
               <button type="button" onClick={() => setStep(1)} style={{ border: 'none', background: 'none', fontWeight: 600, color: 'var(--dark)' }}>← Обратно</button>
