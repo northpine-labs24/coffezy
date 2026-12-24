@@ -10,7 +10,7 @@ const DEFAULTS: Record<string, unknown> = {
   bank_details: { iban: '[IBAN]', bank: '[Банка]', holder: 'Coffezy [ООД]' }, shop_email: '[имейл на магазина]', shop_phone: '[телефон]'
 }
 /** Products whose photos are high-resolution originals. All others use the drawn bag. */
-const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli', 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli']
+const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli', 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-16-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli']
 async function run() {
   await sql.begin(async tx => {
     await tx`select pg_advisory_xact_lock(724519)` // one instance at a time
@@ -33,6 +33,16 @@ async function run() {
     // And the Oro 36 Maxi photo.
     const img3 = await tx`insert into settings (key, value) values ('migrated_images_v3', 'true'::jsonb) on conflict (key) do nothing returning key`
     if (img3.length) await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli.webp' where slug = 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli'`
+    // And the Lungo Dolce photos (16 and the new Maxi 36 product).
+    const img4 = await tx`insert into settings (key, value) values ('migrated_images_v4', 'true'::jsonb) on conflict (key) do nothing returning key`
+    if (img4.length) {
+      await tx`insert into products (slug, name, brand, category, image, badge, description, retail_price, stock, active)
+        select 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli', 'Lavazza A Modo Mio Lungo Dolce Maxi – 36 капсули', 'Lavazza', 'capsules',
+          '/assets/produkti/lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli.webp', null, 'Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio', 0, 0, true
+        where not exists (select 1 from products where slug = 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli')`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-lungo-dolce-16-kapsuli.webp' where slug = 'lavazza-a-modo-mio-lungo-dolce-16-kapsuli'`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli.webp' where slug = 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli'`
+    }
   })
 }
 

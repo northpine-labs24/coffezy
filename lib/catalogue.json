@@ -431,6 +431,15 @@
   "badge": null,
   "description": "Опаковка: 16 капсули\nСъвместимост: Lavazza A Modo Mio"
  },
+  {
+  "slug": "lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli",
+  "name": "Lavazza A Modo Mio Lungo Dolce Maxi – 36 капсули",
+  "brand": "Lavazza",
+  "category": "capsules",
+  "image": "/assets/produkti/lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli.webp",
+  "badge": null,
+  "description": "Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio"
+ },
  {
   "slug": "lavazza-a-modo-mio-qualita-rossa-16-kapsuli",
   "name": "Lavazza A Modo Mio Qualità Rossa – 16 капсули",
