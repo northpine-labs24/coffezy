@@ -1,6 +1,6 @@
 /** Drawn coffee bag used until real product photos are uploaded. */
 export default function Bag({ bag, top, w = 120, image, alt = '' }: { bag: string; top: string; w?: number; image?: string | null; alt?: string }) {
-  if (image) return <img src={image} alt={alt} style={{ width: '80%', height: '80%', objectFit: 'contain' }} />
+  if (image) return <img src={image} alt={alt} style={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
   const h = Math.round(w * 1.31)
   return (
     <svg viewBox="0 0 160 210" width={w} height={h} aria-hidden="true">
