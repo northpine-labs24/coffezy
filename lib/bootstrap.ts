@@ -10,7 +10,7 @@ const DEFAULTS: Record<string, unknown> = {
   bank_details: { iban: '[IBAN]', bank: '[Банка]', holder: 'Coffezy [ООД]' }, shop_email: '[имейл на магазина]', shop_phone: '[телефон]'
 }
 /** Products whose photos are high-resolution originals. All others use the drawn bag. */
-const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli', 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-16-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli']
+const HIRES_IMAGES = ['lavazza-qualita-oro-30-kapsuli', 'lavazza-qualita-rossa-80-kapsuli', 'lavazza-blue-capri-espresso-100-kapsuli', 'lavazza-tales-of-napoli-10-kapsuli', 'lavazza-a-modo-mio-qualita-oro-16-kapsuli', 'lavazza-a-modo-mio-qualita-oro-maxi-36-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-16-kapsuli', 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli', 'lavazza-a-modo-mio-intenso-16-kapsuli', 'lavazza-a-modo-mio-divino-16-kapsuli', 'lavazza-a-modo-mio-intenso-maxi-36-kapsuli', 'lavazza-a-modo-mio-intenso-maxi-54-kapsuli']
 async function run() {
   await sql.begin(async tx => {
     await tx`select pg_advisory_xact_lock(724519)` // one instance at a time
@@ -42,6 +42,22 @@ async function run() {
         where not exists (select 1 from products where slug = 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli')`
       await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-lungo-dolce-16-kapsuli.webp' where slug = 'lavazza-a-modo-mio-lungo-dolce-16-kapsuli'`
       await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli.webp' where slug = 'lavazza-a-modo-mio-lungo-dolce-maxi-36-kapsuli'`
+    }
+    // Fifth step: the Intenso and Divino 16 photos from the original files, and two new Intenso Maxi products (36 and 54).
+    const img5 = await tx`insert into settings (key, value) values ('migrated_images_v5', 'true'::jsonb) on conflict (key) do nothing returning key`
+    if (img5.length) {
+      await tx`insert into products (slug, name, brand, category, image, badge, description, retail_price, stock, active)
+        select 'lavazza-a-modo-mio-intenso-maxi-36-kapsuli', 'Lavazza A Modo Mio Intenso Maxi – 36 капсули', 'Lavazza', 'capsules',
+          '/assets/produkti/lavazza-a-modo-mio-intenso-maxi-36-kapsuli.webp', null, 'Опаковка: 36 капсули\nСъвместимост: Lavazza A Modo Mio', 0, 0, true
+        where not exists (select 1 from products where slug = 'lavazza-a-modo-mio-intenso-maxi-36-kapsuli')`
+      await tx`insert into products (slug, name, brand, category, image, badge, description, retail_price, stock, active)
+        select 'lavazza-a-modo-mio-intenso-maxi-54-kapsuli', 'Lavazza A Modo Mio Intenso Maxi – 54 капсули', 'Lavazza', 'capsules',
+          '/assets/produkti/lavazza-a-modo-mio-intenso-maxi-54-kapsuli.webp', null, 'Опаковка: 54 капсули\nСъвместимост: Lavazza A Modo Mio', 0, 0, true
+        where not exists (select 1 from products where slug = 'lavazza-a-modo-mio-intenso-maxi-54-kapsuli')`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-intenso-16-kapsuli.webp' where slug = 'lavazza-a-modo-mio-intenso-16-kapsuli'`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-divino-16-kapsuli.webp' where slug = 'lavazza-a-modo-mio-divino-16-kapsuli'`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-intenso-maxi-36-kapsuli.webp' where slug = 'lavazza-a-modo-mio-intenso-maxi-36-kapsuli'`
+      await tx`update products set image = '/assets/produkti/lavazza-a-modo-mio-intenso-maxi-54-kapsuli.webp' where slug = 'lavazza-a-modo-mio-intenso-maxi-54-kapsuli'`
     }
   })
 }
